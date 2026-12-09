@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Balbina Jewelry: joyería moderna en chapa de oro 18k, plata 925 y moissanita. Aparta en línea y recibe en toda la república."><meta property="og:type" content="website"><meta property="og:title" content="Balbina Jewelry · Everyday luxury"><meta property="og:description" content="Joyería en chapa de oro 18k, plata 925 y moissanita. Ideas de regalo para Navidad."><meta property="og:image" content="https://pxrcyptic.github.io/balbina-jewelry/img/portada.jpg"><meta property="og:url" content="https://pxrcyptic.github.io/balbina-jewelry/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="img/monograma.svg" type="image/svg+xml"><title>Balbina Jewelry</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Balbina Jewelry: joyería moderna en chapa de oro 18k, plata 925 y moissanita. Aparta en línea y recoge tu pieza."><meta property="og:type" content="website"><meta property="og:title" content="Balbina Jewelry · Everyday luxury"><meta property="og:description" content="Joyería en chapa de oro 18k, plata 925 y moissanita. Aparta en línea."><meta property="og:image" content="https://pxrcyptic.github.io/balbina-jewelry/img/portada.jpg"><meta property="og:url" content="https://pxrcyptic.github.io/balbina-jewelry/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="img/monograma.svg" type="image/svg+xml"><title>Balbina Jewelry</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Balbina Jewelry</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@400;500;600&display=swap">
@@ -365,6 +365,9 @@ const INSTAGRAM = "balbinajewelrymx";
 // Datos para pago por transferencia (se muestran después de preparar el apartado).
 // Envíos: lo que se le cobra al cliente, en pesos. gratisDesde = compra mínima para envío gratis (0 = sin envío gratis).
 const ENVIO = { nacional: 199, local: 90, localZona: "San Pedro Garza García", localClave: "san pedro", gratisDesde: 1500 };
+// Por ahora: entregas solo para recoger y sin la sección de ideas de regalo. Cambia a false / true para regresarlas.
+const SOLO_RECOGER = true;
+const MOSTRAR_REGALOS = false;
 const PAGO = { banco: "BBVA México", clabe: "012580004780147878", titular: "" };
 
 // Catálogo. price en pesos (número) o null para "Consultar precio". sample:true marca piezas de ejemplo.
@@ -580,6 +583,26 @@ $("copyClabe").addEventListener("click", async () => {
   }
   setTimeout(() => { btn.textContent = "Copiar CLABE"; }, 2500);
 });
+
+// ===== Ajustes temporales =====
+if (!MOSTRAR_REGALOS) {
+  $("regalos").hidden = true;
+  document.querySelectorAll('.links a[href="#regalos"]').forEach(a => a.remove());
+  const hb = document.querySelectorAll(".hero .actions a");
+  hb[0].href = "#catalogo"; hb[0].textContent = "Ver catálogo";
+  hb[1].href = "#como-apartar"; hb[1].textContent = "Cómo apartar";
+}
+if (SOLO_RECOGER) {
+  $("f-recoger").checked = true;
+  ["f-nacional", "f-local"].forEach(id => { $(id).closest("label").hidden = true; });
+  $("dirFields").style.display = "none";
+  const bar = document.querySelector(".xmas-bar"); bar.textContent = "Navidad en Balbina · ";
+  const bb = document.createElement("b"); bb.textContent = "Aparta en línea y recoge tu pieza"; bar.appendChild(bb);
+  $("envInfo").textContent = "Por ahora las entregas son solo para recoger en un punto acordado, sin costo. Cada pieza va en su empaque Balbina.";
+  $("envInfo").previousElementSibling.textContent = "Entrega";
+  document.querySelector('.links a[href="#envios"]').textContent = "Entrega y cuidados";
+  document.querySelector(".steps li:last-child p").textContent = "Te escribimos para el pago y el punto de entrega.";
+}
 
 renderGrid();
 renderBag();
