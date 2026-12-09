@@ -312,6 +312,10 @@ footer .foot a{color:#555!important}
 footer .foot a:hover{color:#000!important}
 .foot-bottom{border-top-color:rgba(0,0,0,.1)!important}
 .foot-bottom a{color:#777!important}
+.card.agotada .ph img{opacity:.55;filter:grayscale(.3)}
+.card .agot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#222;color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px}
+.add:disabled{opacity:.5;cursor:default;background:transparent!important;color:#777!important;border-color:#ccc!important}
+#featAdd:disabled{opacity:.5;cursor:default}
 </style>
 
 <div class="xmas-bar">Navidad en Balbina · <b id="xmasGratis">Envío gratis desde $1,500</b> a toda la república</div>
@@ -564,8 +568,8 @@ const PAGO = { banco: "BBVA México", clabe: "012580004780147878", titular: "" }
 
 // Catálogo. price en pesos (número) o null para "Consultar precio". sample:true marca piezas de ejemplo.
 const PRODUCTS = [
-  {id:"solitario-oro", name:"Gargantilla Solitario", cat:"Collares", material:"Chapa 18k · moissanita", price:890, img:"img/gargantilla-solitario-oro.jpg", badge:"Favorita"},
-  {id:"solitario-plata", name:"Gargantilla Solitario Plata", cat:"Collares", material:"Plata 925 · moissanita", price:790, img:"img/gargantilla-solitario-plata.jpg"},
+  {id:"solitario-oro", agotado:true, name:"Gargantilla Solitario", cat:"Collares", material:"Chapa 18k · moissanita", price:890, img:"img/gargantilla-solitario-oro.jpg", badge:"Favorita"},
+  {id:"solitario-plata", agotado:true, name:"Gargantilla Solitario Plata", cat:"Collares", material:"Plata 925 · moissanita", price:790, img:"img/gargantilla-solitario-plata.jpg"},
   {id:"arracadas", name:"Arracadas Clásicas", cat:"Aretes", material:"Acero inox. con baño 18k", price:380, antes:450, img:"", sample:true},
   {id:"anillo-solitario", name:"Anillo Solitario", cat:"Anillos", material:"Plata 925 · moissanita", price:690, img:"", sample:true},
   {id:"pulsera-tenis", name:"Pulsera Tenis", cat:"Pulseras", material:"Plata 925 · moissanita", price:1290, img:"", sample:true},
@@ -656,11 +660,16 @@ function makeCard(p){
   const dto = descuento(p);
   if (dto) { const d = document.createElement("span"); d.className = "dto"; d.textContent = "-" + dto + "%"; ph.appendChild(d); }
   const add = document.createElement("button"); add.type = "button"; add.className = "add";
-  const inBag = !!bag[p.id];
-  add.setAttribute("aria-pressed", String(inBag));
-  add.textContent = inBag ? "Apartada ✓" : "Apartar";
-  add.setAttribute("aria-label", (inBag ? "Quitar de apartados: " : "Apartar: ") + p.name);
-  add.addEventListener("click", () => toggleBag(p.id));
+  if (p.agotado) {
+    card.classList.add("agotada"); add.disabled = true; add.textContent = "Agotada";
+    const ag = document.createElement("span"); ag.className = "agot"; ag.textContent = "Agotada"; ph.appendChild(ag);
+  } else {
+    const inBag = !!bag[p.id];
+    add.setAttribute("aria-pressed", String(inBag));
+    add.textContent = inBag ? "Apartada ✓" : "Apartar";
+    add.setAttribute("aria-label", (inBag ? "Quitar de apartados: " : "Apartar: ") + p.name);
+    add.addEventListener("click", () => toggleBag(p.id));
+  }
   card.append(ph, h, m, pr, add);
   return card;
 }
@@ -693,14 +702,14 @@ function renderExtras(){
   const orden = PRODUCTS.slice().sort((a, b) => ((b.badge === "Nuevo") - (a.badge === "Nuevo")) || ((!!a.sample) - (!!b.sample)));
   const r = $("nuevosRow"); r.textContent = ""; orden.slice(0, 8).forEach(p => r.appendChild(makeCard(p)));
   // Favorita
-  const fav = PRODUCTS.find(p => p.badge === "Favorita") || PRODUCTS.find(p => p.img && !p.sample);
+  const fav = PRODUCTS.find(p => p.badge === "Favorita" && !p.agotado) || PRODUCTS.find(p => p.img && !p.sample && !p.agotado) || PRODUCTS.find(p => p.badge === "Favorita");
   $("favorita").hidden = !fav;
   if (fav) {
     const fi = $("featImg"); fi.textContent = "";
     if (fav.img) { const im = document.createElement("img"); im.src = fav.img; im.alt = fav.name + ", " + fav.material; im.loading = "lazy"; fi.appendChild(im); }
     $("featName").textContent = fav.name; $("featMat").textContent = fav.material;
     if (fav.price == null) $("featPrice").textContent = "Consultar precio"; else precioHTML($("featPrice"), fav);
-    $("featAdd").textContent = bag[fav.id] ? "Apartada ✓" : "Apartar"; $("featAdd").onclick = () => toggleBag(fav.id);
+    $("featAdd").disabled = !!fav.agotado; $("featAdd").textContent = fav.agotado ? "Agotada" : (bag[fav.id] ? "Apartada ✓" : "Apartar"); $("featAdd").onclick = fav.agotado ? null : () => toggleBag(fav.id);
   }
 }
 $("openSearch").addEventListener("click", () => { $("searchBox").hidden = false; filter = "Todo"; rango = null; renderRango();
@@ -708,7 +717,7 @@ $("openSearch").addEventListener("click", () => { $("searchBox").hidden = false;
 $("q").addEventListener("input", () => { busqueda = $("q").value; renderGrid(); });
 
 // ===== Bolsa =====
-function bagItems(){ return Object.entries(bag).map(([id, q]) => ({ p: PRODUCTS.find(x => x.id === id), q })).filter(x => x.p); }
+function bagItems(){ return Object.entries(bag).map(([id, q]) => ({ p: PRODUCTS.find(x => x.id === id), q })).filter(x => x.p && !x.p.agotado); }
 function renderBag(){
   const items = bagItems();
   $("bagCount").textContent = items.reduce((s, x) => s + x.q, 0);
