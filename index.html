@@ -250,6 +250,68 @@ footer .foot a:hover{color:var(--oro)}
 .foot-bottom{display:flex!important;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px 28px!important;border-top:1px solid rgba(217,201,174,.2);font-size:12px}
 .foot-bottom a{color:var(--arena);text-decoration:none}
 @media (max-width:760px){footer .foot{grid-template-columns:1fr 1fr}footer .foot-brand{grid-column:1/-1}}
+
+/* ===== Paleta y formato tipo Malandra: blanco, gris cálido, negro y rojo de oferta ===== */
+:root{--marfil:#FFFFFF;--marmol:#F4F3F1;--arena:#EDEBE7;--espresso:#222222;--taupe:#777777;--moka:#8A7B6E;--oro:#222222;--oro-texto:#222222;--pino:#222222;--pino-2:#000000;--linea:rgba(0,0,0,.12);--rojo-oferta:#E3000F}
+body{background:#fff}
+body::before{background:#fff}
+header.top{background:rgba(255,255,255,.96)!important}
+.xmas-bar{background:#222!important;color:#fff!important}
+.xmas-bar b{color:#fff!important}
+.materials{background:var(--marmol)!important}
+.mat .tag{color:#222!important}
+.how{background:var(--marmol)!important;color:#222!important}
+.how .eyebrow{color:#777!important}
+.steps li{border-top-color:#222!important}
+.steps li::before{color:#222!important}
+.steps p{color:#555!important}
+.feat{background:var(--marmol)!important}
+.trust{background:#fff!important}
+.tr svg{color:#222!important}
+.hero{background:#B9AC9F}
+.hero::after{background:linear-gradient(90deg,rgba(244,243,241,.92) 0%,rgba(244,243,241,.78) 38%,rgba(244,243,241,0) 68%)!important}
+.hero h1 em{color:#222!important}
+.bag-btn{background:#222!important;color:#fff!important}
+.bag-btn .count{background:#fff!important;color:#222!important}
+.btn.solid{background:#222!important;border-color:#222!important;color:#fff!important}
+.btn.solid:hover{background:#000!important}
+.btn.ghost{border-color:#222!important;color:#222!important}
+.btn.ghost:hover{background:#222!important;color:#fff!important}
+.chip[aria-pressed="true"]{background:#222!important;border-color:#222!important;color:#fff!important}
+/* Títulos de sección centrados con "VER TODOS" subrayado */
+.sec-head{flex-direction:column;align-items:center;text-align:center;gap:10px}
+.sec-head h2,.cat-head h2,.regalos h2{font-weight:400!important;letter-spacing:.04em!important;font-size:clamp(20px,2.2vw,24px)!important}
+.ver{font-size:12px;letter-spacing:.04em;text-decoration:none;color:#222;border-bottom:2px solid #222;padding-bottom:6px}
+/* Mosaicos de categoría: foto completa y texto blanco abajo */
+.tiles{gap:6px}
+.tile{background:#D8D2CA}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+.tile .lbl{background:transparent!important;left:16px;right:16px;bottom:18px;flex-direction:column;align-items:flex-start;gap:6px;z-index:1;padding:0!important}
+.tile .lbl b{color:#fff;font-weight:400;font-size:clamp(16px,1.6vw,20px);letter-spacing:.02em}
+.tile .lbl span{display:inline-block!important;color:#fff;font-size:13px;border-bottom:2px solid #fff;padding-bottom:6px}
+/* Tarjetas de producto centradas, precio gris y oferta en rojo */
+.card{text-align:center;gap:6px!important}
+.card .ph{background:#F7F6F4!important}
+.card h3{font-weight:400!important;font-size:14px!important;letter-spacing:.02em!important;color:#222}
+.card .mat-line{font-size:12px;color:#999}
+.price{font-weight:400!important;font-size:15px!important;color:#777!important}
+.price small{color:#777!important;font-size:15px!important;font-weight:400!important}
+.price del{color:#777;margin-right:6px}
+.price .oferta{color:var(--rojo-oferta)}
+.card .badge{background:#fff!important;color:#222!important;border-radius:0!important;letter-spacing:.06em!important}
+.card .dto{position:absolute;top:12px;right:12px;background:var(--rojo-oferta);color:#fff;font-size:13px;padding:3px 8px;border-radius:3px;line-height:1.3}
+.add{border-color:#222!important;color:#222!important;border-radius:0!important}
+.add:hover,.add[aria-pressed="true"]{background:#222!important;color:#fff!important}
+.feat-price del{color:#777;font-weight:400;font-size:18px;margin-right:8px}
+.feat-price .oferta{color:var(--rojo-oferta)}
+footer{background:var(--marmol)!important;color:#555!important}
+footer .wordmark b,footer .wordmark small{color:#222!important}
+footer .foot-brand p{color:#555!important}
+footer h3{color:#222!important}
+footer .foot a{color:#555!important}
+footer .foot a:hover{color:#000!important}
+.foot-bottom{border-top-color:rgba(0,0,0,.1)!important}
+.foot-bottom a{color:#777!important}
 </style>
 
 <div class="xmas-bar">Navidad en Balbina · <b id="xmasGratis">Envío gratis desde $1,500</b> a toda la república</div>
@@ -504,7 +566,7 @@ const PAGO = { banco: "BBVA México", clabe: "012580004780147878", titular: "" }
 const PRODUCTS = [
   {id:"solitario-oro", name:"Gargantilla Solitario", cat:"Collares", material:"Chapa 18k · moissanita", price:890, img:"img/gargantilla-solitario-oro.jpg", badge:"Favorita"},
   {id:"solitario-plata", name:"Gargantilla Solitario Plata", cat:"Collares", material:"Plata 925 · moissanita", price:790, img:"img/gargantilla-solitario-plata.jpg"},
-  {id:"arracadas", name:"Arracadas Clásicas", cat:"Aretes", material:"Acero inox. con baño 18k", price:450, img:"", sample:true},
+  {id:"arracadas", name:"Arracadas Clásicas", cat:"Aretes", material:"Acero inox. con baño 18k", price:380, antes:450, img:"", sample:true},
   {id:"anillo-solitario", name:"Anillo Solitario", cat:"Anillos", material:"Plata 925 · moissanita", price:690, img:"", sample:true},
   {id:"pulsera-tenis", name:"Pulsera Tenis", cat:"Pulseras", material:"Plata 925 · moissanita", price:1290, img:"", sample:true},
   {id:"cadena-fina", name:"Cadena Fina", cat:"Collares", material:"Chapa 18k", price:390, img:"", sample:true}
@@ -572,6 +634,13 @@ $("f-regalo").addEventListener("change", () => { $("regaloMsgField").hidden = !$
 // ===== Catálogo =====
 let busqueda = "";
 function toggleBag(id){ if (bag[id]) delete bag[id]; else bag[id] = 1; saveBag(); renderGrid(); renderBag(); }
+// Oferta: si una pieza tiene "antes" (precio anterior) mayor que su precio, se muestra tachado y el precio nuevo en rojo
+function descuento(p){ return p.antes > p.price && p.price > 0 ? Math.round((1 - p.price / p.antes) * 100) : 0; }
+function precioHTML(el, p){
+  el.textContent = "";
+  if (descuento(p)) { const d = document.createElement("del"); d.textContent = "$" + p.antes.toLocaleString("es-MX") + " MXN"; const o = document.createElement("span"); o.className = "oferta"; o.textContent = "$" + p.price.toLocaleString("es-MX") + " MXN"; el.append(d, o); }
+  else el.textContent = "$" + p.price.toLocaleString("es-MX") + " MXN";
+}
 function makeCard(p){
   const card = document.createElement("article"); card.className = "card";
   const ph = document.createElement("div"); ph.className = "ph";
@@ -583,7 +652,9 @@ function makeCard(p){
   const m = document.createElement("p"); m.className = "mat-line"; m.textContent = p.material;
   const pr = document.createElement("p"); pr.className = "price" + (p.price == null ? " ask" : "");
   if (p.price == null) pr.textContent = "Consultar precio";
-  else { pr.textContent = "$" + p.price.toLocaleString("es-MX"); const c = document.createElement("small"); c.textContent = "MXN"; pr.appendChild(c); }
+  else precioHTML(pr, p);
+  const dto = descuento(p);
+  if (dto) { const d = document.createElement("span"); d.className = "dto"; d.textContent = "-" + dto + "%"; ph.appendChild(d); }
   const add = document.createElement("button"); add.type = "button"; add.className = "add";
   const inBag = !!bag[p.id];
   add.setAttribute("aria-pressed", String(inBag));
@@ -615,7 +686,7 @@ function renderExtras(){
     const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.setAttribute("aria-label", "Ver " + c.toLowerCase());
     if (foto) { const im = document.createElement("img"); im.className = "ph-img"; im.src = foto; im.alt = ""; im.loading = "lazy"; b.appendChild(im); }
     else { const m = document.createElement("div"); m.className = "mono"; const im = document.createElement("img"); im.src = MONO; im.alt = ""; m.appendChild(im); b.appendChild(m); }
-    const l = document.createElement("span"); l.className = "lbl"; const bb = document.createElement("b"); bb.textContent = c; const sp = document.createElement("span"); sp.textContent = ps.length + (ps.length === 1 ? " pieza" : " piezas") + " →";
+    const l = document.createElement("span"); l.className = "lbl"; const bb = document.createElement("b"); bb.textContent = c; const sp = document.createElement("span"); sp.textContent = "Comprar " + c.toLowerCase();
     l.append(bb, sp); b.appendChild(l); b.addEventListener("click", () => irACategoria(c)); t.appendChild(b);
   });
   // Novedades: primero las marcadas "Nuevo", luego las reales, al final las de ejemplo
@@ -628,7 +699,7 @@ function renderExtras(){
     const fi = $("featImg"); fi.textContent = "";
     if (fav.img) { const im = document.createElement("img"); im.src = fav.img; im.alt = fav.name + ", " + fav.material; im.loading = "lazy"; fi.appendChild(im); }
     $("featName").textContent = fav.name; $("featMat").textContent = fav.material;
-    $("featPrice").textContent = fav.price == null ? "Consultar precio" : "$" + fav.price.toLocaleString("es-MX") + " MXN";
+    if (fav.price == null) $("featPrice").textContent = "Consultar precio"; else precioHTML($("featPrice"), fav);
     $("featAdd").textContent = bag[fav.id] ? "Apartada ✓" : "Apartar"; $("featAdd").onclick = () => toggleBag(fav.id);
   }
 }
