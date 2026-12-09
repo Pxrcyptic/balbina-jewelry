@@ -368,6 +368,9 @@ const ENVIO = { nacional: 199, local: 90, localZona: "San Pedro Garza García", 
 // Por ahora: entregas solo para recoger y sin la sección de ideas de regalo. Cambia a false / true para regresarlas.
 const SOLO_RECOGER = true;
 const MOSTRAR_REGALOS = false;
+// Pedidos: dirección de la aplicación web de Google Apps Script que guarda cada apartado en la hoja "Balbina - Pedidos de la tienda". Vacío = no se guarda.
+const PEDIDOS_URL = "";
+let folioActual = "", textoEnviado = "";
 const PAGO = { banco: "BBVA México", clabe: "012580004780147878", titular: "" };
 
 // Catálogo. price en pesos (número) o null para "Consultar precio". sample:true marca piezas de ejemplo.
@@ -385,7 +388,7 @@ const MONO = "img/monograma.svg";
 let bag = {};
 let filter = "Todo";
 try { bag = JSON.parse(localStorage.getItem("balbina-bag") || "{}") || {}; } catch (e) { bag = {}; }
-function saveBag(){ try { localStorage.setItem("balbina-bag", JSON.stringify(bag)); } catch (e) {} }
+function saveBag(){ folioActual = ""; try { localStorage.setItem("balbina-bag", JSON.stringify(bag)); } catch (e) {} }
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => n == null ? "Consultar precio" : "$" + n.toLocaleString("es-MX") + " MXN";
 const money = (n) => "$" + n.toLocaleString("es-MX");
@@ -532,7 +535,9 @@ $("form").addEventListener("submit", (e) => {
   if (problems.length) { $("err").textContent = "Para continuar, " + problems.join(", ") + "."; $("err").hidden = false; return; }
   $("err").hidden = true;
 
-  const lines = ["Hola Balbina, quiero apartar:"];
+  const d0 = new Date();
+  const folio = folioActual || ("BJ-" + String(d0.getMonth() + 1).padStart(2, "0") + String(d0.getDate()).padStart(2, "0") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase());
+  const lines = ["Hola Balbina, quiero apartar (folio " + folio + "):"];
   items.forEach(({p, q}) => lines.push("• " + q + " × " + p.name + " (" + p.material + ") — " + fmt(p.price)));
   lines.push("", "Nombre: " + nombre, "Teléfono: " + tel, "Entrega: " + ENTREGA_TXT[tipo]);
   if (envio) { lines.push("Ciudad: " + ciudad, "Dirección: " + dir); if (maps) lines.push("Ubicación: " + maps); }
@@ -542,6 +547,14 @@ $("form").addEventListener("submit", (e) => {
   if ($("f-regalo").checked) { lines.push("Es para regalo: sí"); const rm = $("f-regalo-msg").value.trim(); if (rm) lines.push("Mensaje: " + rm); }
   const text = lines.join("\n");
   $("msg").textContent = text;
+  folioActual = folio;
+  if (PEDIDOS_URL && text !== textoEnviado) {
+    textoEnviado = text;
+    const pedido = { folio, cliente: nombre, telefono: tel, entrega: ENTREGA_TXT[tipo], ciudad: envio ? ciudad : "", direccion: envio ? dir : "",
+      piezas: items.map(({p, q}) => ({ id: p.id, nombre: p.name, cant: q, precio: p.price })), total: total + (total ? costoEnvio(total, tipo) : 0),
+      regalo: $("f-regalo").checked, mensajeRegalo: $("f-regalo-msg").value.trim(), notas };
+    try { fetch(PEDIDOS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(pedido) }).catch(() => {}); } catch (e) {}
+  }
 
   const link = $("sendLink");
   if (WHATSAPP) {
