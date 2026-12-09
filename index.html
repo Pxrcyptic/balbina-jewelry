@@ -184,31 +184,110 @@ form.apartado{display:grid;gap:16px}
 .regalo-box{display:flex;gap:10px;align-items:center;font-size:14px;border:1px solid var(--linea);padding:12px;border-radius:2px;background:#fff;cursor:pointer}
 .regalo-box input{accent-color:var(--pino);width:18px;height:18px;margin:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.snow{animation:none}}
+
+/* ===== Rediseño boutique: header centrado, banner a todo lo ancho, categorías, novedades, favorita, confianza, footer en columnas ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hdr{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+.hdr .links{justify-self:start;gap:20px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hdr .brand{justify-self:center}
+.hdr-r{justify-self:end;display:flex;gap:8px;align-items:center}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;background:transparent;border:0;color:var(--espresso)}
+.cats-m{display:none;gap:20px;overflow-x:auto;padding:0 16px 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;scrollbar-width:none}
+.cats-m a{color:var(--espresso);text-decoration:none;padding:6px 0}
+.hdr .links a{white-space:nowrap}
+@media (max-width:1240px){.hdr .links a:nth-child(n+5){display:none}}
+@media (max-width:760px){.tile .lbl span{display:none}.tile .lbl{padding:10px 12px}}
+@media (max-width:760px){.hdr{grid-template-columns:auto 1fr}.hdr .links{display:none}.hdr .brand{justify-self:start}.cats-m{display:flex}}
+.hero{position:relative;overflow:hidden;background:var(--marmol);min-height:clamp(460px,72vh,680px);display:flex;align-items:center}
+.hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,242,234,.94) 0%,rgba(247,242,234,.82) 38%,rgba(247,242,234,0) 68%);z-index:0}
+.hero .wrap{display:block!important;width:100%;position:relative;z-index:2;padding-block:56px}
+.hero-txt{max-width:520px}
+.hero .snow{z-index:1}
+@media (max-width:760px){.hero{display:block;min-height:0}.hero .hero-bg{position:relative;height:auto;aspect-ratio:4/3}.hero::after{display:none}.hero .wrap{padding-block:28px}}
+.sec .wrap{padding-block:56px 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.sec-head h2,.cat-head h2,.regalos h2{font-family:var(--sans);font-weight:500;font-size:clamp(20px,2.6vw,26px);letter-spacing:.14em;text-transform:uppercase}
+.ver{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--espresso)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.tile{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--arena);border:0;padding:0;text-align:left;color:var(--espresso)}
+.tile img.ph-img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover img.ph-img{transform:scale(1.04)}
+.tile .mono{position:absolute;inset:0;display:grid;place-items:center}
+.tile .mono img{width:38%;opacity:.55}
+.tile .lbl{position:absolute;left:12px;right:12px;bottom:12px;background:var(--marfil);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tile .lbl b{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.tile .lbl span{font-size:12px;color:var(--taupe);white-space:nowrap}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,calc((100% - 72px)/4));gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.row > *{scroll-snap-align:start}
+@media (max-width:760px){.row{grid-auto-columns:62%;gap:14px}}
+.card h3{font-family:var(--sans)!important;font-weight:600!important;font-size:13px!important;letter-spacing:.12em;text-transform:uppercase;line-height:1.35}
+.feat{background:var(--marmol);margin-top:56px}
+.feat-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:48px}
+.feat-img{margin:0;aspect-ratio:4/5;background:var(--arena);overflow:hidden}
+.feat-img img{width:100%;height:100%;object-fit:cover;display:block}
+.feat-txt h2{font-size:clamp(40px,5vw,64px);margin:8px 0 12px}
+.feat-mat{color:var(--taupe)}
+.feat-price{font-size:24px;font-weight:600;margin:16px 0 24px;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.feat-in{grid-template-columns:1fr;gap:20px;padding-block:28px}}
+.search{margin:-12px 0 24px}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--linea);background:#fff;color:var(--espresso);border-radius:2px}
+.trust{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);background:var(--marfil)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:28px}
+@media (max-width:760px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tr{display:flex;gap:12px;align-items:flex-start}
+.tr svg{flex:none;color:var(--oro-texto)}
+.tr b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.tr span{font-size:13px;color:var(--taupe)}
+footer{background:var(--espresso)!important;color:var(--arena);border-top:0!important}
+footer .foot{display:grid!important;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;padding-block:48px 24px!important;align-items:start!important}
+footer .foot-brand p{margin-top:12px;font-size:14px;max-width:26em;color:var(--arena)}
+footer .wordmark b,footer .wordmark small{color:var(--marfil)}
+footer h3{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--oro);margin-bottom:12px}
+footer .foot a{display:block;color:var(--marfil);text-decoration:none;font-size:14px;padding:4px 0}
+footer .foot a:hover{color:var(--oro)}
+.foot-bottom{display:flex!important;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px 28px!important;border-top:1px solid rgba(217,201,174,.2);font-size:12px}
+.foot-bottom a{color:var(--arena);text-decoration:none}
+@media (max-width:760px){footer .foot{grid-template-columns:1fr 1fr}footer .foot-brand{grid-column:1/-1}}
 </style>
 
 <div class="xmas-bar">Navidad en Balbina · <b id="xmasGratis">Envío gratis desde $1,500</b> a toda la república</div>
 <header class="top">
-  <div class="wrap">
+  <div class="wrap hdr">
+    <nav class="links" aria-label="Secciones">
+      <a href="#catalogo" data-cat="Collares">Collares</a>
+      <a href="#catalogo" data-cat="Aretes">Aretes</a>
+      <a href="#catalogo" data-cat="Anillos">Anillos</a>
+      <a href="#catalogo" data-cat="Pulseras">Pulseras</a>
+      <a href="#como-apartar">Cómo apartar</a>
+      <a href="#envios">Envíos y cuidados</a>
+    </nav>
     <a class="brand" href="#inicio" aria-label="Balbina Jewelry, inicio">
       <img src="img/monograma.svg" alt="">
       <span class="wordmark"><b>BALBINA</b><small>JEWELRY</small></span>
     </a>
-    <nav class="links" aria-label="Secciones">
-      <a href="#regalos">Regalos</a>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#materiales">Materiales</a>
-      <a href="#como-apartar">Cómo apartar</a>
-      <a href="#envios">Envíos y cuidados</a>
-    </nav>
-    <button class="bag-btn" id="openBag" type="button" aria-haspopup="dialog"><span class="mis">Mis&nbsp;</span>apartados <span class="count" id="bagCount">0</span></button>
+    <div class="hdr-r">
+      <button class="icon-btn" id="openSearch" type="button" aria-label="Buscar en el catálogo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <button class="bag-btn" id="openBag" type="button" aria-haspopup="dialog"><span class="mis">Mis&nbsp;</span>apartados <span class="count" id="bagCount">0</span></button>
+    </div>
   </div>
+  <nav class="cats-m" aria-label="Categorías">
+    <a href="#nuevos">Novedades</a>
+    <a href="#catalogo" data-cat="Collares">Collares</a>
+    <a href="#catalogo" data-cat="Aretes">Aretes</a>
+    <a href="#catalogo" data-cat="Anillos">Anillos</a>
+    <a href="#catalogo" data-cat="Pulseras">Pulseras</a>
+    <a href="#como-apartar">Cómo apartar</a>
+  </nav>
 </header>
 
 <main id="inicio">
   <section class="hero">
+    <img class="hero-bg" src="img/portada.jpg" alt="Dos gargantillas rígidas con moissanita ovalada, una en chapa de oro y otra en plata">
     <div class="snow" aria-hidden="true"></div>
     <div class="wrap">
-      <div>
+      <div class="hero-txt">
         <p class="eyebrow">Colección Navidad</p>
         <h1>Regala <em>everyday luxury.</em></h1>
         <p class="lead">Joyas en chapa de oro 18k, plata 925 y moissanita, en su empaque Balbina y listas para regalar.</p>
@@ -217,10 +296,6 @@ form.apartado{display:grid;gap:16px}
           <a class="btn ghost" href="#catalogo">Ver catálogo</a>
         </div>
       </div>
-      <figure>
-        <img src="img/portada.jpg" alt="Dos gargantillas rígidas con moissanita ovalada, una en chapa de oro y otra en plata, sobre papel arena">
-        <figcaption>Gargantilla Solitario</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -230,6 +305,33 @@ form.apartado{display:grid;gap:16px}
       <div class="mat"><p class="tag">Plata 925</p></div>
       <div class="mat"><p class="tag">Acero inox.</p></div>
       <div class="mat"><p class="tag">Moissanita</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="categorias" aria-labelledby="catTit">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="catTit">Compra por categoría</h2></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="nuevos" aria-labelledby="nuevosTit">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="nuevosTit">Novedades</h2><a class="ver" href="#catalogo">Ver todo</a></div>
+      <div class="row" id="nuevosRow"></div>
+    </div>
+  </section>
+
+  <section class="feat" id="favorita" hidden>
+    <div class="wrap feat-in">
+      <figure class="feat-img" id="featImg"></figure>
+      <div class="feat-txt">
+        <p class="eyebrow">La favorita</p>
+        <h2 id="featName"></h2>
+        <p class="feat-mat" id="featMat"></p>
+        <p class="feat-price" id="featPrice"></p>
+        <button class="btn solid" type="button" id="featAdd">Apartar</button>
+      </div>
     </div>
   </section>
 
@@ -247,14 +349,19 @@ form.apartado{display:grid;gap:16px}
       <div class="cat-head">
         <div>
           <p class="eyebrow">Colección</p>
-          <h2>Catálogo</h2>
+          <h2>Toda la colección</h2>
         </div>
         <div class="filters" role="group" aria-label="Filtrar por tipo de pieza" id="filters"></div>
       </div>
+      <div class="search" id="searchBox" hidden><label for="q" class="sr">Buscar</label><input id="q" type="search" placeholder="Buscar pieza o material…" autocomplete="off"></div>
       <p class="sample-note" id="sampleNote">Precios y piezas de ejemplo: se cambian por los reales.</p>
       <div class="rango-note" id="rangoNote" hidden><span id="rangoTxt"></span><button type="button" id="rangoClear">Ver todo</button></div>
       <div class="grid" id="grid"></div>
     </div>
+  </section>
+
+  <section class="trust" aria-label="Por qué Balbina">
+    <div class="wrap" id="trust"></div>
   </section>
 
   <section class="how" id="como-apartar">
@@ -286,10 +393,29 @@ form.apartado{display:grid;gap:16px}
 </main>
 
 <footer>
-  <div class="wrap">
-    <span class="wordmark" style="align-items:flex-start"><b>BALBINA</b><small>JEWELRY</small></span>
-    <span>Instagram: <a href="https://instagram.com/balbinajewelrymx" target="_blank" rel="noopener">@balbinajewelrymx</a></span>
-    <a href="https://claude.ai/artifact/AiV9o6tKbrMa3MNGHEnB5g" target="_blank" rel="noopener nofollow" style="font-size:12px;color:var(--taupe);text-decoration:none">Administración</a>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <span class="wordmark" style="align-items:flex-start"><b>BALBINA</b><small>JEWELRY</small></span>
+      <p>Everyday luxury. Joyería en chapa de oro 18k, plata 925 y moissanita.</p>
+    </div>
+    <div><h3>Tienda</h3>
+      <a href="#nuevos">Novedades</a>
+      <a href="#catalogo" data-cat="Collares">Collares</a>
+      <a href="#catalogo" data-cat="Aretes">Aretes</a>
+      <a href="#catalogo" data-cat="Anillos">Anillos</a>
+      <a href="#catalogo" data-cat="Pulseras">Pulseras</a>
+    </div>
+    <div><h3>Ayuda</h3>
+      <a href="#como-apartar">Cómo apartar</a>
+      <a href="#envios">Entrega y cuidados</a>
+    </div>
+    <div><h3>Contacto</h3>
+      <a href="https://instagram.com/balbinajewelrymx" target="_blank" rel="noopener">Instagram @balbinajewelrymx</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© Balbina Jewelry</span>
+    <a href="https://claude.ai/artifact/AiV9o6tKbrMa3MNGHEnB5g" target="_blank" rel="noopener nofollow">Administración</a>
   </div>
 </footer>
 
@@ -444,32 +570,71 @@ $("rangoClear").addEventListener("click", () => { rango = null; renderRango(); r
 $("f-regalo").addEventListener("change", () => { $("regaloMsgField").hidden = !$("f-regalo").checked; });
 
 // ===== Catálogo =====
+let busqueda = "";
+function toggleBag(id){ if (bag[id]) delete bag[id]; else bag[id] = 1; saveBag(); renderGrid(); renderBag(); }
+function makeCard(p){
+  const card = document.createElement("article"); card.className = "card";
+  const ph = document.createElement("div"); ph.className = "ph";
+  if (p.img) { const im = document.createElement("img"); im.src = p.img; im.alt = p.name + ", " + p.material; im.loading = "lazy"; ph.appendChild(im); }
+  else { const e = document.createElement("div"); e.className = "empty"; const m = document.createElement("img"); m.src = MONO; m.alt = ""; e.append(m, document.createTextNode("Foto próximamente")); ph.appendChild(e); }
+  const badgeText = p.sample ? "Ejemplo" : p.badge;
+  if (badgeText) { const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = badgeText; ph.appendChild(bd); }
+  const h = document.createElement("h3"); h.textContent = p.name;
+  const m = document.createElement("p"); m.className = "mat-line"; m.textContent = p.material;
+  const pr = document.createElement("p"); pr.className = "price" + (p.price == null ? " ask" : "");
+  if (p.price == null) pr.textContent = "Consultar precio";
+  else { pr.textContent = "$" + p.price.toLocaleString("es-MX"); const c = document.createElement("small"); c.textContent = "MXN"; pr.appendChild(c); }
+  const add = document.createElement("button"); add.type = "button"; add.className = "add";
+  const inBag = !!bag[p.id];
+  add.setAttribute("aria-pressed", String(inBag));
+  add.textContent = inBag ? "Apartada ✓" : "Apartar";
+  add.setAttribute("aria-label", (inBag ? "Quitar de apartados: " : "Apartar: ") + p.name);
+  add.addEventListener("click", () => toggleBag(p.id));
+  card.append(ph, h, m, pr, add);
+  return card;
+}
 function renderGrid(){
   const g = $("grid"); g.textContent = "";
-  const lista = PRODUCTS.filter(p => (filter === "Todo" || p.cat === filter) && enRango(p));
+  const q = busqueda.trim().toLowerCase();
+  const lista = PRODUCTS.filter(p => (filter === "Todo" || p.cat === filter) && enRango(p) && (!q || (p.name + " " + p.material + " " + p.cat).toLowerCase().includes(q)));
   if (!lista.length) { const e = document.createElement("p"); e.className = "empty-bag"; e.textContent = "No hay piezas con este filtro por ahora."; g.appendChild(e); }
-  lista.forEach(p => {
-    const card = document.createElement("article"); card.className = "card";
-    const ph = document.createElement("div"); ph.className = "ph";
-    if (p.img) { const im = document.createElement("img"); im.src = p.img; im.alt = p.name + ", " + p.material; im.loading = "lazy"; ph.appendChild(im); }
-    else { const e = document.createElement("div"); e.className = "empty"; const m = document.createElement("img"); m.src = MONO; m.alt = ""; e.append(m, document.createTextNode("Foto próximamente")); ph.appendChild(e); }
-    const badgeText = p.sample ? "Ejemplo" : p.badge;
-    if (badgeText) { const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = badgeText; ph.appendChild(bd); }
-    const h = document.createElement("h3"); h.textContent = p.name;
-    const m = document.createElement("p"); m.className = "mat-line"; m.textContent = p.material;
-    const pr = document.createElement("p"); pr.className = "price" + (p.price == null ? " ask" : "");
-    if (p.price == null) pr.textContent = "Consultar precio";
-    else { pr.textContent = "$" + p.price.toLocaleString("es-MX"); const c = document.createElement("small"); c.textContent = "MXN"; pr.appendChild(c); }
-    const add = document.createElement("button"); add.type = "button"; add.className = "add";
-    const inBag = !!bag[p.id];
-    add.setAttribute("aria-pressed", String(inBag));
-    add.textContent = inBag ? "Apartada ✓" : "Apartar";
-    add.setAttribute("aria-label", (inBag ? "Quitar de apartados: " : "Apartar: ") + p.name);
-    add.addEventListener("click", () => { if (bag[p.id]) delete bag[p.id]; else bag[p.id] = 1; saveBag(); renderGrid(); renderBag(); });
-    card.append(ph, h, m, pr, add);
-    g.appendChild(card);
-  });
+  lista.forEach(p => g.appendChild(makeCard(p)));
+  renderExtras();
 }
+function irACategoria(c){
+  filter = c; rango = null; renderRango(); busqueda = ""; if ($("q")) $("q").value = "";
+  [...$("filters").children].forEach(x => x.setAttribute("aria-pressed", String(x.textContent === c)));
+  renderGrid(); $("catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+document.querySelectorAll("a[data-cat]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); irACategoria(a.dataset.cat); }));
+function renderExtras(){
+  // Categorías
+  const t = $("tiles"); t.textContent = "";
+  ["Collares", "Aretes", "Anillos", "Pulseras"].forEach(c => {
+    const ps = PRODUCTS.filter(p => p.cat === c), foto = (ps.find(p => p.img && !p.sample) || ps.find(p => p.img) || {}).img;
+    const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.setAttribute("aria-label", "Ver " + c.toLowerCase());
+    if (foto) { const im = document.createElement("img"); im.className = "ph-img"; im.src = foto; im.alt = ""; im.loading = "lazy"; b.appendChild(im); }
+    else { const m = document.createElement("div"); m.className = "mono"; const im = document.createElement("img"); im.src = MONO; im.alt = ""; m.appendChild(im); b.appendChild(m); }
+    const l = document.createElement("span"); l.className = "lbl"; const bb = document.createElement("b"); bb.textContent = c; const sp = document.createElement("span"); sp.textContent = ps.length + (ps.length === 1 ? " pieza" : " piezas") + " →";
+    l.append(bb, sp); b.appendChild(l); b.addEventListener("click", () => irACategoria(c)); t.appendChild(b);
+  });
+  // Novedades: primero las marcadas "Nuevo", luego las reales, al final las de ejemplo
+  const orden = PRODUCTS.slice().sort((a, b) => ((b.badge === "Nuevo") - (a.badge === "Nuevo")) || ((!!a.sample) - (!!b.sample)));
+  const r = $("nuevosRow"); r.textContent = ""; orden.slice(0, 8).forEach(p => r.appendChild(makeCard(p)));
+  // Favorita
+  const fav = PRODUCTS.find(p => p.badge === "Favorita") || PRODUCTS.find(p => p.img && !p.sample);
+  $("favorita").hidden = !fav;
+  if (fav) {
+    const fi = $("featImg"); fi.textContent = "";
+    if (fav.img) { const im = document.createElement("img"); im.src = fav.img; im.alt = fav.name + ", " + fav.material; im.loading = "lazy"; fi.appendChild(im); }
+    $("featName").textContent = fav.name; $("featMat").textContent = fav.material;
+    $("featPrice").textContent = fav.price == null ? "Consultar precio" : "$" + fav.price.toLocaleString("es-MX") + " MXN";
+    $("featAdd").textContent = bag[fav.id] ? "Apartada ✓" : "Apartar"; $("featAdd").onclick = () => toggleBag(fav.id);
+  }
+}
+$("openSearch").addEventListener("click", () => { $("searchBox").hidden = false; filter = "Todo"; rango = null; renderRango();
+  [...$("filters").children].forEach(x => x.setAttribute("aria-pressed", String(x.textContent === "Todo"))); renderGrid(); $("catalogo").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("q").focus(), 300); });
+$("q").addEventListener("input", () => { busqueda = $("q").value; renderGrid(); });
 
 // ===== Bolsa =====
 function bagItems(){ return Object.entries(bag).map(([id, q]) => ({ p: PRODUCTS.find(x => x.id === id), q })).filter(x => x.p); }
@@ -617,6 +782,24 @@ if (SOLO_RECOGER) {
   document.querySelector('.links a[href="#envios"]').textContent = "Entrega y cuidados";
   document.querySelector(".steps li:last-child p").textContent = "Te escribimos para el pago y el punto de entrega.";
 }
+
+// ===== Franja de confianza =====
+(function(){
+  const ic = {
+    entrega: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>',
+    pago: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg>',
+    regalo: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4" y="10" width="16" height="10"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3-2-5 1"/></svg>',
+    chat: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>'
+  };
+  const items = [
+    [ic.entrega, SOLO_RECOGER ? "Recoge sin costo" : "Envíos a todo México", SOLO_RECOGER ? "Acordamos el punto de entrega" : (ENVIO.gratisDesde ? "Gratis desde " + money(ENVIO.gratisDesde) : "Con guía de rastreo")],
+    [ic.pago, "Pago por transferencia", "Te mandamos los datos al confirmar"],
+    [ic.regalo, "Empaque Balbina", "Cada pieza lista para regalar"],
+    [ic.chat, "Atención directa", "Por Instagram @" + INSTAGRAM]
+  ];
+  const box = $("trust");
+  items.forEach(([svg, t, d]) => { const el = document.createElement("div"); el.className = "tr"; el.innerHTML = svg; const tx = document.createElement("div"); const b = document.createElement("b"); b.textContent = t; const sp = document.createElement("span"); sp.textContent = d; tx.append(b, sp); el.appendChild(tx); box.appendChild(el); });
+})();
 
 renderGrid();
 renderBag();
