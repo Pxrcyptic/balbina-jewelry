@@ -65,6 +65,9 @@ def main():
     bloque = "const PRODUCTS = [\n" + ",\n".join(nuevas) + "\n];\n"
     html = html[:m.start()] + bloque + html[m.end():]
     open(RUTA, "w", encoding="utf-8").write(html)
+    # catalogo.json: la página lo vuelve a leer cada minuto para actualizarse sin recargar
+    objetos = [json.loads(re.sub(r'([{,]\s*)([A-Za-z_]+):', r'\1"\2":', l.strip().rstrip(","))) for l in nuevas]
+    json.dump(objetos, open("catalogo.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Catálogo actualizado: {len(reales)} piezas del panel, {len(ejemplos)} de ejemplo.")
 
 
