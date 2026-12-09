@@ -316,6 +316,49 @@ footer .foot a:hover{color:#000!important}
 .card .agot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#222;color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px}
 .add:disabled{opacity:.5;cursor:default;background:transparent!important;color:#777!important;border-color:#ccc!important}
 #featAdd:disabled{opacity:.5;cursor:default}
+
+/* ===== Ajustes para celular ===== */
+.bag-ic{display:none}
+@media (max-width:760px){
+  .xmas-bar{font-size:12px;padding:7px 12px;line-height:1.35}
+  .top .wrap.hdr{padding-block:8px;gap:8px;grid-template-columns:minmax(0,1fr) auto}
+  .hdr .brand{gap:8px;min-width:0}
+  .hdr .brand img{width:32px;height:32px}
+  .hdr .wordmark b{font-size:18px;letter-spacing:.22em;margin-right:-.22em}
+  .hdr .wordmark small{font-size:7px}
+  .hdr-r{gap:2px}
+  .bag-btn{padding:0 12px!important;min-height:44px;gap:6px}
+  .bag-btn .bag-txt{display:none}
+  .bag-ic{display:block}
+  .cats-m{padding:2px 16px 10px;gap:18px}
+  .hero{background:var(--marmol)!important}
+  .hero .hero-bg{aspect-ratio:1/1;object-position:center;display:block}
+  .hero .snow{display:none}
+  .hero .wrap{background:var(--marmol)}
+  .hero h1{font-size:clamp(40px,12vw,52px)!important}
+  .hero .lead{font-size:16px;color:#555!important;margin-top:14px}
+  .hero .actions{margin-top:20px}
+  .hero .actions .btn{flex:1;padding:0 12px}
+  .sec .wrap{padding-block:36px 4px}
+  .sec-head{margin-bottom:16px}
+  .tile .lbl{left:12px;right:12px;bottom:12px}
+  .tile .lbl b{font-size:15px}
+  .tile .lbl span{font-size:12px;padding-bottom:4px}
+  .feat{margin-top:36px}
+  .feat-txt h2{font-size:34px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 4px;scrollbar-width:none;width:calc(100% + 32px)}
+  .chip{flex:none}
+  .cat-head{gap:12px;margin-bottom:20px}
+  .price{font-size:14px!important;line-height:1.35}
+  .price del,.price .oferta{display:block;margin:0}
+  .card h3{font-size:12.5px!important}
+  .trust .wrap{grid-template-columns:1fr;gap:14px;padding-block:22px}
+  .tr b{font-size:12px}
+  .how .wrap{padding-block:40px!important;gap:24px}
+  .how h2{font-size:34px}
+  .steps{gap:16px}
+}
+@media (max-width:360px){.hdr .wordmark b{font-size:16px;letter-spacing:.18em}.hdr .brand img{display:none}}
 </style>
 
 <div class="xmas-bar">Navidad en Balbina · <b id="xmasGratis">Envío gratis desde $1,500</b> a toda la república</div>
@@ -335,7 +378,7 @@ footer .foot a:hover{color:#000!important}
     </a>
     <div class="hdr-r">
       <button class="icon-btn" id="openSearch" type="button" aria-label="Buscar en el catálogo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-      <button class="bag-btn" id="openBag" type="button" aria-haspopup="dialog"><span class="mis">Mis&nbsp;</span>apartados <span class="count" id="bagCount">0</span></button>
+      <button class="bag-btn" id="openBag" type="button" aria-haspopup="dialog" aria-label="Mis apartados"><svg class="bag-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-txt"><span class="mis">Mis&nbsp;</span>apartados</span> <span class="count" id="bagCount">0</span></button>
     </div>
   </div>
   <nav class="cats-m" aria-label="Categorías">
