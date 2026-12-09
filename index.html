@@ -359,6 +359,15 @@ footer .foot a:hover{color:#000!important}
   .steps{gap:16px}
 }
 @media (max-width:360px){.hdr .wordmark b{font-size:16px;letter-spacing:.18em}.hdr .brand img{display:none}}
+
+/* ===== Copos de nieve ===== */
+.snow{background:none!important;animation:none!important;overflow:hidden}
+.copo{position:absolute;top:-40px;display:block;color:#fff;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.35));animation:caer linear infinite;will-change:transform}
+.copo svg{display:block;width:100%;height:100%;animation:mecer ease-in-out infinite alternate}
+@keyframes caer{to{transform:translateY(calc(var(--alto,700px) + 80px)) rotate(var(--giro,180deg))}}
+@keyframes mecer{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@media (max-width:760px){.hero .snow{display:block!important;bottom:auto;height:100vw}}
+@media (prefers-reduced-motion:reduce){.copo{display:none}}
 </style>
 
 <div class="xmas-bar">Navidad en Balbina · <b id="xmasGratis">Envío gratis desde $1,500</b> a toda la república</div>
@@ -943,6 +952,26 @@ async function revisarCatalogo(){
 setInterval(() => { if (!document.hidden) revisarCatalogo(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) revisarCatalogo(); });
 revisarCatalogo();
+
+// ===== Copos de nieve en el banner =====
+(function(){
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const zona = document.querySelector(".hero .snow"); if (!zona) return;
+  const copo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.2L7 9.2 6 5.8M20.4 13.8L17 14.8l1 3.4M3.6 13.8L7 14.8l-1 3.4M20.4 10.2L17 9.2l1-3.4"/></svg>';
+  const n = innerWidth < 760 ? 14 : 26;
+  const ajustar = () => zona.style.setProperty("--alto", zona.clientHeight + "px");
+  ajustar(); addEventListener("resize", ajustar);
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("span"); c.className = "copo"; c.setAttribute("aria-hidden", "true"); c.innerHTML = copo;
+    const t = 10 + Math.random() * 18, dur = 9 + Math.random() * 10;
+    c.style.left = (Math.random() * 100) + "%"; c.style.width = c.style.height = t + "px";
+    c.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+    c.style.animationDuration = dur + "s"; c.style.animationDelay = (-Math.random() * dur) + "s";
+    c.style.setProperty("--giro", (Math.random() < .5 ? -1 : 1) * (90 + Math.random() * 270) + "deg");
+    c.firstChild.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+    zona.appendChild(c);
+  }
+})();
 
 renderGrid();
 renderBag();
