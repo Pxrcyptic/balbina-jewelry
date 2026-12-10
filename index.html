@@ -430,6 +430,13 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 .hero .actions{justify-content:center}
 @media (max-width:760px){.hero{min-height:0!important}.hero .wrap{padding-block:56px!important}.hero .snow{height:100%!important;bottom:0!important}}
 #featImg:has(img.ph-marmol){background:#EDE0D5}#featImg img.ph-marmol{object-fit:cover!important}
+
+/* Franja de marca chica */
+.brand-band{height:auto!important;padding:clamp(36px,5vw,56px) 20px!important;margin-top:56px;background:#8A6A54 url(img/fondo-luxury.jpg) center/cover no-repeat!important;text-align:center;overflow:hidden}
+.brand-band p{position:static!important}
+.brand-band .bb-frase{margin:0;font-family:"Cormorant Garamond","Didot","Times New Roman",serif!important;font-weight:300!important;font-size:clamp(32px,4.6vw,58px)!important;line-height:1.1;letter-spacing:.01em!important;text-transform:none!important;color:#FBF1E6!important}
+.brand-band .bb-sub{margin:12px 0 0;font-size:11px!important;letter-spacing:.32em!important;text-transform:uppercase;color:#F1E3D6!important}
+@media (max-width:760px){.brand-band{margin-top:36px}}
 </style>
 
 <div class="xmas-bar">Navidad en Balbina · <b id="xmasGratis">Envío gratis desde $1,500</b> a toda la república</div>
@@ -516,8 +523,8 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
   </section>
 
   <section class="brand-band" aria-label="Everyday luxury">
-    <img src="img/everyday-luxury.jpg" alt="Everyday luxury." loading="lazy">
-    <p>Joyería para usar todos los días</p>
+    <p class="bb-frase">Lujo para todos los días.</p>
+    <p class="bb-sub">Everyday luxury</p>
   </section>
 
   <section class="regalos" id="regalos">
