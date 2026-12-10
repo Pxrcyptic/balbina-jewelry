@@ -429,6 +429,7 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 .hero .lead{margin-inline:auto}
 .hero .actions{justify-content:center}
 @media (max-width:760px){.hero{min-height:0!important}.hero .wrap{padding-block:56px!important}.hero .snow{height:100%!important;bottom:0!important}}
+#featImg:has(img.ph-marmol){background:#EDE0D5}#featImg img.ph-marmol{object-fit:cover!important}
 </style>
 
 <div class="xmas-bar">Navidad en Balbina · <b id="xmasGratis">Envío gratis desde $1,500</b> a toda la república</div>
@@ -678,6 +679,9 @@ const INSTAGRAM = "balbinajewelrymx";
 const ENVIO = { nacional: 199, local: 90, localZona: "San Pedro Garza García", localClave: "san pedro", gratisDesde: 1500 };
 // Por ahora: entregas solo para recoger y sin la sección de ideas de regalo. Cambia a false / true para regresarlas.
 const SOLO_RECOGER = true;
+// Mientras llega la mercancía: true = todas las piezas muestran el logo en mármol. Cambiar a false para mostrar las fotos.
+const OCULTAR_FOTOS = true;
+const fotoDe = (p) => OCULTAR_FOTOS ? "" : (p && p.img) || "";
 const MOSTRAR_REGALOS = false;
 // Pedidos: dirección de la aplicación web de Google Apps Script que guarda cada apartado en la hoja "Balbina - Pedidos de la tienda". Vacío = no se guarda.
 const PEDIDOS_URL = "https://script.google.com/macros/s/AKfycbzFgOqzGlm6HpMr0teVxPcU3Ir2632eRGcHFaepIptQB_6SofSr5OGzW88RPUHGpQiD/exec";
@@ -766,7 +770,7 @@ function precioHTML(el, p){
 function makeCard(p){
   const card = document.createElement("article"); card.className = "card";
   const ph = document.createElement("div"); ph.className = "ph";
-  if (p.img) { const im = document.createElement("img"); im.src = p.img; im.alt = p.name + ", " + p.material; im.loading = "lazy"; ph.appendChild(im); }
+  if (fotoDe(p)) { const im = document.createElement("img"); im.src = fotoDe(p); im.alt = p.name + ", " + p.material; im.loading = "lazy"; ph.appendChild(im); }
   else { const im = document.createElement("img"); im.src = "img/logo-marmol.jpg"; im.alt = ""; im.loading = "lazy"; im.className = "ph-marmol"; ph.appendChild(im); const f = document.createElement("span"); f.className = "pronto"; f.textContent = "Foto próximamente"; ph.appendChild(f); }
   const badgeText = p.sample ? "Ejemplo" : p.badge;
   if (badgeText) { const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = badgeText; ph.appendChild(bd); }
@@ -809,7 +813,7 @@ function renderExtras(){
   // Categorías
   const t = $("tiles"); t.textContent = "";
   ["Collares", "Aretes", "Anillos", "Pulseras"].forEach(c => {
-    const ps = PRODUCTS.filter(p => p.cat === c), foto = (ps.find(p => p.img && !p.sample) || ps.find(p => p.img) || {}).img;
+    const ps = PRODUCTS.filter(p => p.cat === c), foto = fotoDe(ps.find(p => p.img && !p.sample) || ps.find(p => p.img));
     const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.setAttribute("aria-label", "Ver " + c.toLowerCase());
     if (foto) { const im = document.createElement("img"); im.className = "ph-img"; im.src = foto; im.alt = ""; im.loading = "lazy"; b.appendChild(im); }
     else { const im = document.createElement("img"); im.className = "ph-img"; im.src = "img/logo-marmol.jpg"; im.alt = ""; im.loading = "lazy"; b.appendChild(im); }
@@ -824,7 +828,7 @@ function renderExtras(){
   $("favorita").hidden = !fav;
   if (fav) {
     const fi = $("featImg"); fi.textContent = "";
-    if (fav.img) { const im = document.createElement("img"); im.src = fav.img; im.alt = fav.name + ", " + fav.material; im.loading = "lazy"; fi.appendChild(im); }
+    { const im = document.createElement("img"); im.src = fotoDe(fav) || "img/logo-marmol.jpg"; im.alt = fotoDe(fav) ? fav.name + ", " + fav.material : ""; if (!fotoDe(fav)) im.className = "ph-marmol"; im.loading = "lazy"; fi.appendChild(im); }
     $("featName").textContent = fav.name; $("featMat").textContent = fav.material;
     if (fav.price == null) $("featPrice").textContent = "Consultar precio"; else precioHTML($("featPrice"), fav);
     $("featAdd").disabled = !!fav.agotado; $("featAdd").textContent = fav.agotado ? "Agotada" : (bag[fav.id] ? "Apartada ✓" : "Apartar"); $("featAdd").onclick = fav.agotado ? null : () => toggleBag(fav.id);
