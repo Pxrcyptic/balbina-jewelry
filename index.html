@@ -437,6 +437,13 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 .brand-band .bb-frase{margin:0;font-family:"Cormorant Garamond","Didot","Times New Roman",serif!important;font-weight:300!important;font-size:clamp(32px,4.6vw,58px)!important;line-height:1.1;letter-spacing:.01em!important;text-transform:none!important;color:#FBF1E6!important}
 .brand-band .bb-sub{margin:12px 0 0;font-size:11px!important;letter-spacing:.32em!important;text-transform:uppercase;color:#F1E3D6!important}
 @media (max-width:760px){.brand-band{margin-top:36px}}
+
+/* Botón carrito en piezas */
+.add.add-cart{display:flex!important;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;padding:0!important;position:relative}
+.add.add-cart .cart-ic{width:20px;height:20px}
+.add.add-cart .en-ped{font-size:13px;line-height:1}
+#featAdd{display:inline-flex;align-items:center;gap:8px}
+#featAdd .cart-ic{width:18px;height:18px}
 </style>
 
 <div class="xmas-bar">Navidad en Balbina · <b id="xmasGratis">Envío gratis desde $1,500</b> a toda la república</div>
@@ -456,7 +463,7 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
     </a>
     <div class="hdr-r">
       <button class="icon-btn" id="openSearch" type="button" aria-label="Buscar en el catálogo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-      <button class="bag-btn" id="openBag" type="button" aria-haspopup="dialog" aria-label="Mis apartados"><svg class="bag-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bag-txt"><span class="mis">Mis&nbsp;</span>apartados</span> <span class="count" id="bagCount">0</span></button>
+      <button class="bag-btn" id="openBag" type="button" aria-haspopup="dialog" aria-label="Mi pedido"><svg class="bag-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg><span class="bag-txt"><span class="mis">Mi&nbsp;</span>pedido</span> <span class="count" id="bagCount">0</span></button>
     </div>
   </div>
   <nav class="cats-m" aria-label="Categorías">
@@ -563,7 +570,7 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
         <h2>Aparta en tres pasos</h2>
       </div>
       <ol class="steps">
-        <li><h3>Elige</h3><p>Toca "Apartar" en tus piezas.</p></li>
+        <li><h3>Elige</h3><p>Toca el carrito en tus piezas.</p></li>
         <li><h3>Deja tus datos</h3><p>Nombre, teléfono y dirección.</p></li>
         <li><h3>Confirmamos</h3><p>Te escribimos para el pago y el envío.</p></li>
       </ol>
@@ -614,14 +621,14 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
   <header>
-    <h2 id="bagTitle">Mis apartados</h2>
+    <h2 id="bagTitle">Mi pedido</h2>
     <button class="icon-btn" id="closeBag" type="button" aria-label="Cerrar">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
     </button>
   </header>
   <div class="body">
     <ul class="bag-list" id="bagList"></ul>
-    <p class="empty-bag" id="emptyBag">Todavía no apartas ninguna pieza. Toca "Apartar" en el catálogo.</p>
+    <p class="empty-bag" id="emptyBag">Tu pedido está vacío. Toca el carrito debajo de las piezas que te gusten.</p>
     <div class="sum" id="bagTotal" hidden>
       <p><span>Subtotal</span><span id="sumSub"></span></p>
       <p><span id="sumEnvLabel">Envío</span><span id="sumEnv"></span></p>
@@ -630,9 +637,9 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
     </div>
 
     <h3 class="form-title">Tus datos</h3>
-    <form class="apartado" id="form" novalidate>
-      <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
-      <div class="field"><label for="f-tel">Teléfono (WhatsApp)</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required><small>Para confirmar tu apartado.</small></div>
+    <form class="apartado" id="form" novalidate autocomplete="off">
+      <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="off" required></div>
+      <div class="field"><label for="f-tel">Teléfono (WhatsApp)</label><input id="f-tel" name="tel" type="tel" autocomplete="off" inputmode="tel" required><small>Para confirmar tu apartado.</small></div>
       <fieldset class="field" style="border:0;padding:0;margin:0">
         <legend style="font-size:13px;font-weight:500;margin-bottom:6px">Entrega</legend>
         <div class="seg">
@@ -642,19 +649,19 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
         </div>
       </fieldset>
       <div id="dirFields" style="display:grid;gap:16px">
-        <div class="field"><label for="f-ciudad">Ciudad y estado</label><input id="f-ciudad" name="ciudad" autocomplete="address-level2" placeholder="Ciudad, estado"></div>
-        <div class="field"><label for="f-dir">Dirección</label><textarea id="f-dir" name="dir" rows="3" autocomplete="street-address" placeholder="Calle, número, colonia y código postal"></textarea></div>
+        <div class="field"><label for="f-ciudad">Ciudad y estado</label><input id="f-ciudad" name="ciudad" autocomplete="off" placeholder="Ciudad, estado"></div>
+        <div class="field"><label for="f-dir">Dirección</label><textarea id="f-dir" name="dir" rows="3" autocomplete="off" placeholder="Calle, número, colonia y código postal"></textarea></div>
         <div class="field"><label for="f-maps">Ubicación en Google Maps (opcional)</label><input id="f-maps" name="maps" type="url" placeholder="Pega aquí el enlace de tu ubicación"></div>
       </div>
       <label class="regalo-box"><input type="checkbox" id="f-regalo"> Es para regalo</label>
       <div class="field" id="regaloMsgField" hidden><label for="f-regalo-msg">Mensaje para incluir (opcional)</label><textarea id="f-regalo-msg" rows="2" placeholder="Para quién es y qué quieres que diga"></textarea></div>
       <div class="field"><label for="f-notas">Notas (opcional)</label><textarea id="f-notas" name="notas" rows="2" placeholder="Talla, si es regalo, horario de entrega…"></textarea></div>
       <p class="err" id="err" role="alert" hidden></p>
-      <button class="btn solid" type="submit">Preparar mi apartado</button>
+      <button class="btn solid" type="submit">Preparar mi pedido</button>
     </form>
 
     <div class="result" id="result" hidden>
-      <p style="font-weight:500">Tu apartado está listo para enviarse. Mándalo por mensaje para que lo confirmemos:</p>
+      <p style="font-weight:500">Tu pedido está listo para enviarse. Mándalo por mensaje para que lo confirmemos:</p>
       <pre id="msg"></pre>
       <div class="actions">
         <a class="btn solid" id="sendLink" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
@@ -692,7 +699,8 @@ const fotoDe = (p) => OCULTAR_FOTOS ? "" : (p && p.img) || "";
 const MOSTRAR_REGALOS = false;
 // Pedidos: dirección de la aplicación web de Google Apps Script que guarda cada apartado en la hoja "Balbina - Pedidos de la tienda". Vacío = no se guarda.
 const PEDIDOS_URL = "https://script.google.com/macros/s/AKfycbzFgOqzGlm6HpMr0teVxPcU3Ir2632eRGcHFaepIptQB_6SofSr5OGzW88RPUHGpQiD/exec";
-let folioActual = "", textoEnviado = "";
+let folioActual = "", textoEnviado = "", pedidoListo = false;
+const CART_SVG = '<svg class="cart-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>';
 const PAGO = { banco: "BBVA México", clabe: "012580004780147878", titular: "" };
 
 // Catálogo. price en pesos (número) o null para "Consultar precio". sample:true marca piezas de ejemplo.
@@ -795,8 +803,9 @@ function makeCard(p){
   } else {
     const inBag = !!bag[p.id];
     add.setAttribute("aria-pressed", String(inBag));
-    add.textContent = inBag ? "Apartada ✓" : "Apartar";
-    add.setAttribute("aria-label", (inBag ? "Quitar de apartados: " : "Apartar: ") + p.name);
+    add.classList.add("add-cart"); add.innerHTML = CART_SVG + (inBag ? '<span class="en-ped">✓</span>' : "");
+    add.title = inBag ? "En tu pedido (toca para quitar)" : "Agregar a mi pedido";
+    add.setAttribute("aria-label", (inBag ? "Quitar de mi pedido: " : "Agregar a mi pedido: ") + p.name);
     add.addEventListener("click", () => toggleBag(p.id));
   }
   card.append(ph, h, m, pr, add);
@@ -838,7 +847,7 @@ function renderExtras(){
     { const im = document.createElement("img"); im.src = fotoDe(fav) || "img/logo-marmol.jpg"; im.alt = fotoDe(fav) ? fav.name + ", " + fav.material : ""; if (!fotoDe(fav)) im.className = "ph-marmol"; im.loading = "lazy"; fi.appendChild(im); }
     $("featName").textContent = fav.name; $("featMat").textContent = fav.material;
     if (fav.price == null) $("featPrice").textContent = "Consultar precio"; else precioHTML($("featPrice"), fav);
-    $("featAdd").disabled = !!fav.agotado; $("featAdd").textContent = fav.agotado ? "Agotada" : (bag[fav.id] ? "Apartada ✓" : "Apartar"); $("featAdd").onclick = fav.agotado ? null : () => toggleBag(fav.id);
+    $("featAdd").disabled = !!fav.agotado; if (fav.agotado) $("featAdd").textContent = "Agotada"; else $("featAdd").innerHTML = CART_SVG + (bag[fav.id] ? " En tu pedido ✓" : " Agregar a mi pedido"); $("featAdd").onclick = fav.agotado ? null : () => toggleBag(fav.id);
   }
 }
 $("openSearch").addEventListener("click", () => { $("searchBox").hidden = false; filter = "Todo"; rango = null; renderRango();
@@ -879,7 +888,16 @@ function renderBag(){
   });
 }
 let lastFocus = null;
-function openBag(){ lastFocus = document.activeElement; $("scrim").hidden = false; $("drawer").hidden = false; $("closeBag").focus(); }
+function limpiarPedido(){
+  pedidoListo = false; folioActual = ""; textoEnviado = "";
+  bag = {}; try { localStorage.removeItem("balbina-bag"); } catch (e) {}
+  $("form").reset(); if (SOLO_RECOGER) $("f-recoger").checked = true; $("dirFields").style.display = $("f-recoger").checked ? "none" : "grid";
+  $("regaloMsgField").hidden = true; $("err").hidden = true;
+  $("result").hidden = true; $("pay").hidden = true; $("msg").textContent = "";
+  $("copyMsg").textContent = "Copiar mensaje";
+  renderGrid(); renderBag(); if (typeof renderExtras === "function") renderExtras();
+}
+function openBag(){ if (pedidoListo) limpiarPedido(); lastFocus = document.activeElement; $("scrim").hidden = false; $("drawer").hidden = false; $("closeBag").focus(); }
 function closeBag(){ $("scrim").hidden = true; $("drawer").hidden = true; if (lastFocus) lastFocus.focus(); }
 $("openBag").addEventListener("click", openBag);
 $("closeBag").addEventListener("click", closeBag);
@@ -922,7 +940,8 @@ $("form").addEventListener("submit", (e) => {
   if ($("f-regalo").checked) { lines.push("Es para regalo: sí"); const rm = $("f-regalo-msg").value.trim(); if (rm) lines.push("Mensaje: " + rm); }
   const text = lines.join("\n");
   $("msg").textContent = text;
-  folioActual = folio;
+  folioActual = folio; pedidoListo = true;
+  try { localStorage.removeItem("balbina-bag"); } catch (e) {}
   if (PEDIDOS_URL && text !== textoEnviado) {
     textoEnviado = text;
     const pedido = { folio, cliente: nombre, telefono: tel, entrega: ENTREGA_TXT[tipo], ciudad: envio ? ciudad : "", direccion: envio ? dir : "",
