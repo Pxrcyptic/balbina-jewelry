@@ -672,11 +672,12 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 
     <div class="pay" id="pay" hidden>
       <h3 class="form-title">Pago por transferencia</h3>
-      <p class="pay-note">Paga cuando te confirmemos tu apartado y mándanos tu comprobante por mensaje.</p>
+      <p class="pay-note">Paga cuando te confirmemos tu pedido. En el concepto de la transferencia escribe tu folio y mándanos tu comprobante por mensaje.</p>
       <dl class="pay-data">
         <div><dt>Banco</dt><dd id="payBank"></dd></div>
         <div id="payHolderRow"><dt>Titular</dt><dd id="payHolder"></dd></div>
         <div><dt>CLABE</dt><dd class="clabe" id="payClabe"></dd></div>
+        <div><dt>Concepto</dt><dd class="clabe" id="payConcepto"></dd></div>
       </dl>
       <button class="btn ghost" type="button" id="copyClabe" style="width:100%">Copiar CLABE</button>
     </div>
@@ -929,7 +930,11 @@ $("form").addEventListener("submit", (e) => {
   $("err").hidden = true;
 
   const d0 = new Date();
-  const folio = folioActual || ("BJ-" + String(d0.getMonth() + 1).padStart(2, "0") + String(d0.getDate()).padStart(2, "0") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase());
+  // Folio corto para el concepto de pago: 2 letras + 2 números (sin I, O para no confundir)
+  const LETRAS = "ABCDEFGHJKLMNPQRSTUVWXYZ", rnd = (n) => { try { return crypto.getRandomValues(new Uint32Array(1))[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
+  const folio = folioActual || (LETRAS[rnd(24)] + LETRAS[rnd(24)] + String(rnd(100)).padStart(2, "0"));
+  // En la hoja se guarda con la fecha adelante para que nunca se repita (ej. 1210-BK47)
+  const folioHoja = String(d0.getMonth() + 1).padStart(2, "0") + String(d0.getDate()).padStart(2, "0") + "-" + folio;
   const lines = ["Hola Balbina, quiero apartar (folio " + folio + "):"];
   items.forEach(({p, q}) => lines.push("• " + q + " × " + p.name + " (" + p.material + ") — " + fmt(p.price)));
   lines.push("", "Nombre: " + nombre, "Teléfono: " + tel, "Entrega: " + ENTREGA_TXT[tipo]);
@@ -937,6 +942,7 @@ $("form").addEventListener("submit", (e) => {
   const total = items.reduce((s, x) => s + (x.p.price || 0) * x.q, 0);
   if (total) { const env = costoEnvio(total, tipo); lines.splice(items.length + 1, 0, "Subtotal: " + fmt(total), envio ? (tipo === "local" ? "Envío local: " : "Envío nacional: ") + (env ? fmt(env) : "Gratis") : "Entrega: recoger, sin costo", "Total: " + fmt(total + env)); }
   if (notas) lines.push("Notas: " + notas);
+  lines.push("", "Concepto de pago: " + folio);
   if ($("f-regalo").checked) { lines.push("Es para regalo: sí"); const rm = $("f-regalo-msg").value.trim(); if (rm) lines.push("Mensaje: " + rm); }
   const text = lines.join("\n");
   $("msg").textContent = text;
@@ -944,7 +950,7 @@ $("form").addEventListener("submit", (e) => {
   try { localStorage.removeItem("balbina-bag"); } catch (e) {}
   if (PEDIDOS_URL && text !== textoEnviado) {
     textoEnviado = text;
-    const pedido = { folio, cliente: nombre, telefono: tel, entrega: ENTREGA_TXT[tipo], ciudad: envio ? ciudad : "", direccion: envio ? dir : "",
+    const pedido = { folio: folioHoja, cliente: nombre, telefono: tel, entrega: ENTREGA_TXT[tipo], ciudad: envio ? ciudad : "", direccion: envio ? dir : "",
       piezas: items.map(({p, q}) => ({ id: p.id, nombre: p.name, cant: q, precio: p.price })), total: total + (total ? costoEnvio(total, tipo) : 0),
       regalo: $("f-regalo").checked, mensajeRegalo: $("f-regalo-msg").value.trim(), notas };
     try { fetch(PEDIDOS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(pedido) }).catch(() => {}); } catch (e) {}
@@ -962,6 +968,7 @@ $("form").addEventListener("submit", (e) => {
   }
   $("result").hidden = false;
   $("payBank").textContent = PAGO.banco;
+  $("payConcepto").textContent = folio;
   $("payClabe").textContent = PAGO.clabe.replace(/(\d{3})(\d{3})(\d{11})(\d)/, "$1 $2 $3 $4");
   $("payHolder").textContent = PAGO.titular;
   $("payHolderRow").hidden = !PAGO.titular;
