@@ -367,7 +367,7 @@ footer .foot a:hover{color:#000!important}
 @keyframes caer{to{transform:translateY(calc(var(--alto,700px) + 80px)) rotate(var(--giro,180deg))}}
 @keyframes mecer{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
 @media (max-width:760px){.hero .snow{display:block!important;bottom:auto;height:100vw}}
-@media (prefers-reduced-motion:reduce){.copo{display:none}}
+@media (prefers-reduced-motion:reduce){.copo,.copo svg{animation:none!important}}
 
 /* ===== Imágenes de marca ===== */
 .brand-band{position:relative;margin-top:56px;height:clamp(280px,36vw,460px);overflow:hidden;background:#8B6B55}
@@ -418,7 +418,8 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 .hero .btn.ghost{background:transparent!important;border-color:#FBF4EC!important;color:#FBF4EC!important}
 .hero .btn.ghost:hover{background:rgba(251,244,236,.15)!important}
 @media (max-width:760px){
-  .hero,.hero .wrap{background:#8A6A54 url(img/fondo-luxury.jpg) center/cover no-repeat!important}
+  .hero{background:#8A6A54 url(img/fondo-luxury.jpg) center/cover no-repeat!important}
+  .hero .wrap{background:none!important}
   .hero .hero-bg{position:relative!important;right:auto!important;top:auto!important;transform:none;width:100%!important;aspect-ratio:1/1;box-shadow:none}
   .hero .wrap .hero-txt{max-width:none}
 }
@@ -1057,7 +1058,7 @@ revisarCatalogo();
 
 // ===== Copos de nieve en el banner =====
 (function(){
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const zona = document.querySelector(".hero .snow"); if (!zona) return;
   const copo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.2L7 9.2 6 5.8M20.4 13.8L17 14.8l1 3.4M3.6 13.8L7 14.8l-1 3.4M20.4 10.2L17 9.2l1-3.4"/></svg>';
   const n = innerWidth < 760 ? 14 : 26;
@@ -1066,6 +1067,7 @@ revisarCatalogo();
   for (let i = 0; i < n; i++) {
     const c = document.createElement("span"); c.className = "copo"; c.setAttribute("aria-hidden", "true"); c.innerHTML = copo;
     const t = 10 + Math.random() * 18, dur = 9 + Math.random() * 10;
+    if (quieto) c.style.top = (5 + Math.random() * 85) + "%";
     c.style.left = (Math.random() * 100) + "%"; c.style.width = c.style.height = t + "px";
     c.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
     c.style.animationDuration = dur + "s"; c.style.animationDelay = (-Math.random() * dur) + "s";
