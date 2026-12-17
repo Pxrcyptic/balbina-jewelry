@@ -22,7 +22,10 @@ def linea(p):
     campos = [f"id:{js(p['id'])}"]
     if p.get("agotado"):
         campos.append("agotado:true")
-    campos += [f"name:{js(p['name'])}", f"cat:{js(p['cat'])}", f"material:{js(p['material'])}", f"price:{p['price']}"]
+    campos += [f"name:{js(p['name'])}", f"cat:{js(p['cat'])}", f"material:{js(p['material'])}"]
+    if p.get("nota"):
+        campos.append(f"nota:{js(p['nota'])}")
+    campos.append(f"price:{p['price']}")
     if p.get("antes"):
         campos.append(f"antes:{p['antes']}")
     campos.append(f"img:{js(p.get('img') or '')}")
@@ -48,7 +51,7 @@ def main():
         antes = int(round(d["antes"])) if (d.get("antes") or 0) > precio else 0
         reales.append({
             "id": d["id"], "name": d["nombre"], "cat": d.get("tipo") or "Collares",
-            "material": d.get("material") or "", "price": precio, "antes": antes,
+            "material": d.get("material") or "", "nota": d.get("nota") or "", "price": precio, "antes": antes,
             "img": d.get("img") or "", "badge": d.get("etiqueta") or "",
             "agotado": d.get("disponible") is False,
         })

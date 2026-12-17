@@ -1,57 +1,337 @@
 [
  {
+  "id": "anillo-agata",
+  "name": "Anillo Ágata",
+  "cat": "Anillos",
+  "material": "Acero · baño oro 18k",
+  "nota": "Piedra natural en diseño orgánico",
+  "price": 349,
+  "img": ""
+ },
+ {
+  "id": "collar-vintage-plata",
+  "name": "Collar Vintage Plata",
+  "cat": "Collares",
+  "material": "Acero inoxidable",
+  "nota": "Cadena gruesa con piedra vino",
+  "price": 329,
+  "img": ""
+ },
+ {
+  "id": "collar-vintage-oro",
+  "name": "Collar Vintage Oro",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Cadena gruesa con piedra vino",
+  "price": 429,
+  "img": ""
+ },
+ {
+  "id": "collar-dije-circon",
+  "name": "Collar Dije Circón",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Cadena snake · blanco o verde",
+  "price": 279,
+  "img": ""
+ },
+ {
+  "id": "ear-cuff",
+  "name": "Ear Cuff Ondas",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Sin perforación, se ajusta solo",
+  "price": 369,
+  "img": ""
+ },
+ {
+  "id": "collar-piedra",
+  "name": "Collar Piedra Natural",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Amatista, turquesa u ojo de tigre",
+  "price": 449,
+  "img": ""
+ },
+ {
+  "id": "collar-bolitas",
+  "name": "Collar Bolitas",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Esferas graduadas, se ve macizo",
+  "price": 649,
+  "img": ""
+ },
+ {
+  "id": "choker-resina",
+  "name": "Choker Resina",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Cadena gruesa con piedra ovalada",
+  "price": 479,
+  "img": ""
+ },
+ {
+  "id": "collar-cordon",
+  "name": "Collar Cordón",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Cordón ajustable con dije grande",
+  "price": 419,
+  "img": ""
+ },
+ {
+  "id": "aretes-cuadrados",
+  "name": "Aretes Cuadrados",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Lisos y brillantes, para diario",
+  "price": 259,
+  "img": ""
+ },
+ {
+  "id": "aretes-ojo-tigre",
+  "name": "Aretes Ojo de Tigre",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Óvalo con piedra, para lucir",
+  "price": 399,
+  "img": ""
+ },
+ {
+  "id": "collar-coral",
+  "name": "Collar Coral",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Cuerda con dijes, toque playero",
+  "price": 279,
+  "img": ""
+ },
+ {
+  "id": "aretes-u",
+  "name": "Aretes U",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Abrazan el lóbulo · oro o plata",
+  "price": 349,
+  "img": ""
+ },
+ {
+  "id": "aretes-concha",
+  "name": "Aretes Concha",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Resina blanca con orilla dorada",
+  "price": 329,
+  "img": ""
+ },
+ {
+  "id": "aretes-carey",
+  "name": "Aretes Lágrima Carey",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Resina efecto carey, ligeros",
+  "price": 399,
+  "img": ""
+ },
+ {
+  "id": "aretes-caramelo",
+  "name": "Aretes Caramelo",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Colgantes de resina en 3 colores",
+  "price": 329,
+  "img": ""
+ },
+ {
+  "id": "collar-gota",
+  "name": "Collar Gota",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Resina con circonita · blanco o verde",
+  "price": 339,
+  "img": ""
+ },
+ {
+  "id": "anillo-cruzado",
+  "name": "Anillo Cruzado",
+  "cat": "Anillos",
+  "material": "Acero · baño oro 18k",
+  "nota": "Dos tonos: oro y plata",
+  "price": 379,
+  "img": ""
+ },
+ {
+  "id": "anillo-dos-tonos",
+  "name": "Anillo Abierto Dos Tonos",
+  "cat": "Anillos",
+  "material": "Acero · baño oro 18k",
+  "nota": "Ajustable a cualquier dedo",
+  "price": 279,
+  "img": ""
+ },
+ {
+  "id": "collar-rigido-plata",
+  "name": "Collar Rígido Plata",
+  "cat": "Collares",
+  "material": "Acero · circonita",
+  "nota": "Gargantilla rígida con dije brillante",
+  "price": 369,
+  "img": ""
+ },
+ {
+  "id": "collar-rigido-oro",
+  "name": "Collar Rígido Oro",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Gargantilla rígida con dije brillante",
+  "price": 429,
+  "img": ""
+ },
+ {
+  "id": "aretes-gota",
+  "name": "Aretes Gota",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Gota dorada con circonita",
+  "price": 319,
+  "img": ""
+ },
+ {
+  "id": "argollas-esmeralda",
+  "name": "Argollas Esmeralda",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Bolitas con circonita verde",
+  "price": 299,
+  "img": ""
+ },
+ {
+  "id": "collar-ambar",
+  "name": "Collar Ámbar",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Rígido con dije de resina ámbar",
+  "price": 499,
+  "img": ""
+ },
+ {
+  "id": "aretes-duo",
+  "name": "Aretes Dúo",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Rectángulo y gota de circonita",
+  "price": 299,
+  "img": ""
+ },
+ {
+  "id": "argollas-gota",
+  "name": "Argollas Gota",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Argolla estriada con gota brillante",
+  "price": 319,
+  "img": ""
+ },
+ {
+  "id": "broquel-gota",
+  "name": "Broquel Gota",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Circonita con cierre de tornillo",
+  "price": 259,
+  "img": ""
+ },
+ {
+  "id": "aretes-ovalo",
+  "name": "Aretes Óvalo Brillante",
+  "cat": "Aretes",
+  "material": "Baño oro 18k",
+  "nota": "Argolla con piedra ovalada grande",
+  "price": 819,
+  "img": ""
+ },
+ {
+  "id": "pulsera-tenis",
+  "name": "Pulsera Tenis Moissanita",
+  "cat": "Pulseras",
+  "material": "Plata 925 · moissanita",
+  "nota": "Con certificado GRA",
+  "price": 799,
+  "img": "",
+  "badge": "Favorita"
+ },
+ {
+  "id": "broqueles-moissanita",
+  "name": "Broqueles Moissanita",
+  "cat": "Aretes",
+  "material": "Plata 925 · moissanita",
+  "nota": "Brillo de diamante, para siempre",
+  "price": 899,
+  "img": ""
+ },
+ {
+  "id": "gargantilla-tenis",
+  "name": "Gargantilla Tenis",
+  "cat": "Collares",
+  "material": "Circonita",
+  "nota": "Circonitas en bisel, 40 cm",
+  "price": 1290,
+  "img": ""
+ },
+ {
+  "id": "collar-ojo-tigre",
+  "name": "Collar Ojo de Tigre",
+  "cat": "Collares",
+  "material": "Acero · baño oro 18k",
+  "nota": "Cuentas de piedra natural",
+  "price": 489,
+  "img": ""
+ },
+ {
+  "id": "collar-malla",
+  "name": "Collar Malla Cristal",
+  "cat": "Collares",
+  "material": "Acero inoxidable",
+  "nota": "Dije cuadrado, estilo vintage",
+  "price": 319,
+  "img": ""
+ },
+ {
+  "id": "anillo-trio",
+  "name": "Anillo Trío de Color",
+  "cat": "Anillos",
+  "material": "Chapado · circonitas",
+  "nota": "Abierto · verde, azul o rojo",
+  "price": 199,
+  "img": ""
+ },
+ {
+  "id": "aretes-vintage-tigre",
+  "name": "Aretes Vintage Tigre",
+  "cat": "Aretes",
+  "material": "Acero · baño oro 18k",
+  "nota": "Marco grueso con ojo de tigre",
+  "price": 299,
+  "img": ""
+ },
+ {
   "id": "solitario-oro",
   "name": "Gargantilla Solitario",
   "cat": "Collares",
   "material": "Chapa 18k · moissanita",
+  "nota": "Moissanita ovalada en gargantilla rígida",
   "price": 700,
   "antes": 890,
-  "img": "img/gargantilla-solitario-oro.jpg",
-  "badge": "Favorita"
+  "img": "img/gargantilla-solitario-oro.jpg"
  },
  {
   "id": "solitario-plata",
   "name": "Gargantilla Solitario Plata",
   "cat": "Collares",
   "material": "Plata 925 · moissanita",
+  "nota": "Moissanita ovalada en gargantilla rígida",
   "price": 790,
   "img": "img/gargantilla-solitario-plata.jpg"
- },
- {
-  "id": "arracadas",
-  "name": "Arracadas Clásicas",
-  "cat": "Aretes",
-  "material": "Acero inox. con baño 18k",
-  "price": 380,
-  "antes": 450,
-  "img": "",
-  "sample": true
- },
- {
-  "id": "anillo-solitario",
-  "name": "Anillo Solitario",
-  "cat": "Anillos",
-  "material": "Plata 925 · moissanita",
-  "price": 690,
-  "img": "",
-  "sample": true
- },
- {
-  "id": "pulsera-tenis",
-  "name": "Pulsera Tenis",
-  "cat": "Pulseras",
-  "material": "Plata 925 · moissanita",
-  "price": 1290,
-  "img": "",
-  "sample": true
- },
- {
-  "id": "cadena-fina",
-  "name": "Cadena Fina",
-  "cat": "Collares",
-  "material": "Chapa 18k",
-  "price": 390,
-  "img": "",
-  "sample": true
  }
 ]
