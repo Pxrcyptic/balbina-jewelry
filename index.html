@@ -928,6 +928,8 @@ function makeCard(p){
   if (p.nota) card.append(ph, h, nt, m, pr, add); else card.append(ph, h, m, pr, add);
   ph.setAttribute("role", "button"); ph.tabIndex = 0; ph.setAttribute("aria-label", "Ver " + p.name);
   const abrir = () => abrirPieza(p.id);
+  ph.addEventListener("pointerenter", () => precargarPieza(p), { once: true });
+  ph.addEventListener("touchstart", () => precargarPieza(p), { once: true, passive: true });
   ph.addEventListener("click", abrir); h.addEventListener("click", abrir);
   ph.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
   return card;
@@ -994,12 +996,24 @@ function pintarBotonPieza(){
   if (p.agotado) { b.disabled = true; b.textContent = "Agotada"; return; }
   b.disabled = false; b.innerHTML = CART_SVG + (bag[p.id] ? " En tu pedido ✓" : " Agregar a mi pedido");
 }
+// Precarga las fotos grandes de una pieza para que al deslizar ya estén listas
+const yaPrecargadas = new Set();
+function precargarPieza(p){
+  if (!p) return;
+  fotosDe(p).forEach(src => { if (yaPrecargadas.has(src)) return; yaPrecargadas.add(src); ligera(new Image(), src, "w"); });
+}
+function precargarExtras(){
+  // Fotos 2, 3… de todas las piezas, en segundo plano cuando la página ya cargó
+  PRODUCTS.filter(p => Array.isArray(p.imgs) && p.imgs.length && fotoDe(p)).slice(0, 12).forEach(precargarPieza);
+}
+if (document.readyState === "complete") setTimeout(precargarExtras, 1500);
+else window.addEventListener("load", () => setTimeout(precargarExtras, 1500));
 function abrirPieza(id, desdeHash){
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   piezaAbierta = id; pzFoco = document.activeElement;
   const fotos = fotosDe(p), tr = $("pzTrack"), dots = $("pzDots"); tr.textContent = ""; dots.textContent = "";
   const lista = fotos.length ? fotos : ["img/logo-marmol.jpg", "img/logo-cafe.jpg", "img/logo-arena.jpg"];
-  lista.forEach((src, i) => { const d = document.createElement("div"); const im = ligera(document.createElement("img"), src, "w"); if (i) im.loading = "lazy"; im.alt = fotos.length ? p.name + (i ? " (" + (i + 1) + ")" : "") : ""; if (!fotos.length) im.className = "ph-marmol"; d.appendChild(im); tr.appendChild(d); if (lista.length > 1) dots.appendChild(document.createElement("i")); });
+  lista.forEach((src, i) => { const d = document.createElement("div"); const im = ligera(document.createElement("img"), src, "w"); if (!i) im.fetchPriority = "high"; im.alt = fotos.length ? p.name + (i ? " (" + (i + 1) + ")" : "") : ""; if (!fotos.length) im.className = "ph-marmol"; d.appendChild(im); tr.appendChild(d); if (lista.length > 1) dots.appendChild(document.createElement("i")); });
   $("pzPrev").hidden = $("pzNext").hidden = lista.length < 2;
   marcarPunto();
   tr.scrollLeft = 0;
