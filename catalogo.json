@@ -6,7 +6,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Piedra natural en diseño orgánico",
   "price": 349,
-  "img": ""
+  "img": "",
+  "desc": "Anillo con ágata natural en un diseño orgánico; cada piedra tiene vetas únicas, así que ninguno es igual a otro."
  },
  {
   "id": "collar-vintage-plata",
@@ -15,7 +16,8 @@
   "material": "Acero inoxidable",
   "nota": "Cadena gruesa con piedra vino",
   "price": 329,
-  "img": ""
+  "img": "",
+  "desc": "Cadena gruesa en tono plata con una piedra color vino al centro. Pieza protagonista, ideal sobre blusa lisa o escote abierto."
  },
  {
   "id": "collar-vintage-oro",
@@ -24,7 +26,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Cadena gruesa con piedra vino",
   "price": 429,
-  "img": ""
+  "img": "",
+  "desc": "Cadena gruesa dorada con una piedra color vino al centro. Pieza protagonista, ideal sobre blusa lisa o escote abierto."
  },
  {
   "id": "collar-dije-circon",
@@ -33,7 +36,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Cadena snake · blanco o verde",
   "price": 279,
-  "img": ""
+  "img": "",
+  "desc": "Cadena tipo snake con dije de circón, disponible en blanco o verde. Delicado para diario y combina con otros collares."
  },
  {
   "id": "ear-cuff",
@@ -42,7 +46,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Sin perforación, se ajusta solo",
   "price": 369,
-  "img": ""
+  "img": "",
+  "desc": "Ear cuff ondulado de 2.2 × 1.3 cm. No necesitas perforación: se desliza en la orilla de la oreja y se ajusta con los dedos."
  },
  {
   "id": "collar-piedra",
@@ -51,7 +56,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Amatista, turquesa u ojo de tigre",
   "price": 449,
-  "img": ""
+  "img": "",
+  "desc": "Collar con dije de piedra natural; elige amatista, turquesa u ojo de tigre. Cada piedra tiene su propio tono y vetas."
  },
  {
   "id": "collar-bolitas",
@@ -60,7 +66,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Esferas graduadas, se ve macizo",
   "price": 649,
-  "img": ""
+  "img": "",
+  "desc": "Collar de esferas graduadas que se ven macizas y brillan con la luz. Funciona solo o en capas con una cadena fina."
  },
  {
   "id": "choker-resina",
@@ -69,7 +76,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Cadena gruesa con piedra ovalada",
   "price": 479,
-  "img": ""
+  "img": "",
+  "desc": "Choker de cadena gruesa con piedra ovalada de resina de 2 cm. Largo 33 cm + 7 cm de extensión para ajustarlo."
  },
  {
   "id": "collar-cordon",
@@ -78,7 +86,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Cordón ajustable con dije grande",
   "price": 419,
-  "img": ""
+  "img": "",
+  "desc": "Cordón ajustable de 65 cm con dije grande de 4.5 cm. Puedes llevarlo largo o subirlo a la altura que quieras."
  },
  {
   "id": "aretes-cuadrados",
@@ -87,7 +96,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Lisos y brillantes, para diario",
   "price": 259,
-  "img": ""
+  "img": "",
+  "desc": "Aretes cuadrados lisos con acabado brillante. Ligeros y discretos, para usarlos todos los días."
  },
  {
   "id": "aretes-ojo-tigre",
@@ -96,7 +106,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Óvalo con piedra, para lucir",
   "price": 399,
-  "img": ""
+  "img": "",
+  "desc": "Aretes ovalados con piedra ojo de tigre, de tonos miel y café que cambian con la luz. Para cuando quieres lucirte."
  },
  {
   "id": "collar-coral",
@@ -105,7 +116,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Cuerda con dijes, toque playero",
   "price": 279,
-  "img": ""
+  "img": "",
+  "desc": "Collar de cuerda con dijes en tonos coral, con un toque playero. Ligero y fácil de combinar en verano."
  },
  {
   "id": "aretes-u",
@@ -114,7 +126,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Abrazan el lóbulo · oro o plata",
   "price": 349,
-  "img": ""
+  "img": "",
+  "desc": "Aretes en forma de U que abrazan el lóbulo. Disponibles en oro o plata; se ven modernos y no pesan."
  },
  {
   "id": "aretes-concha",
@@ -123,7 +136,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Resina blanca con orilla dorada",
   "price": 329,
-  "img": ""
+  "img": "",
+  "desc": "Aretes en forma de concha de 3.75 × 2.1 cm, en resina blanca con orilla dorada. Ligeros a pesar de su tamaño."
  },
  {
   "id": "aretes-carey",
@@ -132,7 +146,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Resina efecto carey, ligeros",
   "price": 399,
-  "img": ""
+  "img": "",
+  "desc": "Aretes de lágrima de 2.4 × 1.5 cm en resina efecto carey. Muy ligeros, con un aire vintage que va con todo."
  },
  {
   "id": "aretes-caramelo",
@@ -141,7 +156,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Colgantes de resina en 3 colores",
   "price": 329,
-  "img": ""
+  "img": "",
+  "desc": "Aretes colgantes de resina de 1.6 × 3.2 cm, en 3 colores tipo caramelo. Divertidos y ligeros."
  },
  {
   "id": "collar-gota",
@@ -150,7 +166,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Resina con circonita · blanco o verde",
   "price": 339,
-  "img": ""
+  "img": "",
+  "desc": "Collar con dije de gota de 2.5 cm en resina con circonita, blanco o verde. Cadena de 47 cm + 5 cm de extensión."
  },
  {
   "id": "anillo-cruzado",
@@ -159,7 +176,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Dos tonos: oro y plata",
   "price": 379,
-  "img": ""
+  "img": "",
+  "desc": "Anillo de dos bandas cruzadas en oro y plata. Combina con cualquier otra joya porque trae los dos tonos."
  },
  {
   "id": "anillo-dos-tonos",
@@ -168,7 +186,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Ajustable a cualquier dedo",
   "price": 279,
-  "img": ""
+  "img": "",
+  "desc": "Anillo abierto en dos tonos que se ajusta a cualquier dedo. Fácil de regalar sin saber la talla."
  },
  {
   "id": "collar-rigido-plata",
@@ -177,7 +196,8 @@
   "material": "Acero · circonita",
   "nota": "Gargantilla rígida con dije brillante",
   "price": 369,
-  "img": ""
+  "img": "",
+  "desc": "Gargantilla rígida de 13 cm de diámetro con dije brillante de circonita de 1.6 cm. Se acomoda sola en el cuello."
  },
  {
   "id": "collar-rigido-oro",
@@ -186,7 +206,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Gargantilla rígida con dije brillante",
   "price": 429,
-  "img": ""
+  "img": "",
+  "desc": "Gargantilla rígida dorada de 13 cm de diámetro con dije brillante de 1.6 cm. Se acomoda sola en el cuello."
  },
  {
   "id": "aretes-gota",
@@ -195,7 +216,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Gota dorada con circonita",
   "price": 319,
-  "img": ""
+  "img": "",
+  "desc": "Aretes de gota dorada con circonita, de 1.1 × 2 cm. Elegantes para la oficina o una cena."
  },
  {
   "id": "argollas-esmeralda",
@@ -204,7 +226,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Bolitas con circonita verde",
   "price": 299,
-  "img": ""
+  "img": "",
+  "desc": "Argollas de bolitas con circonita verde esmeralda. Un toque de color que se nota sin ser exagerado."
  },
  {
   "id": "collar-ambar",
@@ -213,7 +236,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Rígido con dije de resina ámbar",
   "price": 499,
-  "img": ""
+  "img": "",
+  "desc": "Collar rígido con dije de resina color ámbar. Se ve cálido sobre piel bronceada y ropa neutra."
  },
  {
   "id": "aretes-duo",
@@ -222,7 +246,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Rectángulo y gota de circonita",
   "price": 299,
-  "img": ""
+  "img": "",
+  "desc": "Aretes de rectángulo y gota de circonita. Brillan con cualquier movimiento; ideales para eventos."
  },
  {
   "id": "argollas-gota",
@@ -231,7 +256,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Argolla estriada con gota brillante",
   "price": 319,
-  "img": ""
+  "img": "",
+  "desc": "Argollas estriadas de 1.9 cm con una gota brillante colgando. Dos estilos en uno: argolla y colgante."
  },
  {
   "id": "broquel-gota",
@@ -240,7 +266,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Circonita con cierre de tornillo",
   "price": 259,
-  "img": ""
+  "img": "",
+  "desc": "Broquel de gota con circonita de 0.8 × 1.3 cm y cierre de tornillo, así no se pierde. Perfecto para diario."
  },
  {
   "id": "aretes-ovalo",
@@ -249,7 +276,8 @@
   "material": "Baño oro 18k",
   "nota": "Argolla con piedra ovalada grande",
   "price": 819,
-  "img": ""
+  "img": "",
+  "desc": "Argolla con una piedra ovalada grande al frente. Pieza llamativa para cuando quieres que se vean."
  },
  {
   "id": "pulsera-tenis",
@@ -259,7 +287,8 @@
   "nota": "Con certificado GRA",
   "price": 799,
   "img": "",
-  "badge": "Favorita"
+  "badge": "Favorita",
+  "desc": "Pulsera tenis de plata 925 con moissanitas, con certificado GRA. Brillo de diamante que no se opaca."
  },
  {
   "id": "broqueles-moissanita",
@@ -268,7 +297,8 @@
   "material": "Plata 925 · moissanita",
   "nota": "Brillo de diamante, para siempre",
   "price": 899,
-  "img": ""
+  "img": "",
+  "desc": "Broqueles de plata 925 con moissanita, una piedra con brillo de diamante que dura para siempre."
  },
  {
   "id": "gargantilla-tenis",
@@ -277,7 +307,8 @@
   "material": "Circonita",
   "nota": "Circonitas en bisel, 40 cm",
   "price": 1290,
-  "img": ""
+  "img": "",
+  "desc": "Gargantilla tenis de 40 cm con circonitas en bisel. Brillo continuo alrededor del cuello, para ocasión especial."
  },
  {
   "id": "collar-ojo-tigre",
@@ -286,7 +317,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Cuentas de piedra natural",
   "price": 489,
-  "img": ""
+  "img": "",
+  "desc": "Collar de cuentas de ojo de tigre de 1 cm con dije de 2.5 cm. Largo 40 cm + 4.5 cm de extensión."
  },
  {
   "id": "collar-malla",
@@ -295,7 +327,8 @@
   "material": "Acero inoxidable",
   "nota": "Dije cuadrado, estilo vintage",
   "price": 319,
-  "img": ""
+  "img": "",
+  "desc": "Collar de malla con dije cuadrado de cristal, estilo vintage. Se ve elegante sobre cuello alto o blusa lisa."
  },
  {
   "id": "anillo-trio",
@@ -304,7 +337,8 @@
   "material": "Chapado · circonitas",
   "nota": "Abierto · verde, azul o rojo",
   "price": 199,
-  "img": ""
+  "img": "",
+  "desc": "Anillo abierto con tres circonitas de color; elige verde, azul o rojo. Se ajusta al dedo."
  },
  {
   "id": "aretes-vintage-tigre",
@@ -313,7 +347,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Marco grueso con ojo de tigre",
   "price": 299,
-  "img": ""
+  "img": "",
+  "desc": "Aretes de 2.1 × 2.5 cm con marco dorado grueso y piedra ojo de tigre al centro. Estilo vintage con carácter."
  },
  {
   "id": "solitario-oro",
@@ -323,7 +358,8 @@
   "nota": "Moissanita ovalada en gargantilla rígida",
   "price": 700,
   "antes": 890,
-  "img": "img/gargantilla-solitario-oro.jpg"
+  "img": "img/gargantilla-solitario-oro.jpg",
+  "desc": "Gargantilla rígida dorada con una moissanita ovalada al centro. Minimalista y con brillo de diamante."
  },
  {
   "id": "solitario-plata",
@@ -332,6 +368,7 @@
   "material": "Plata 925 · moissanita",
   "nota": "Moissanita ovalada en gargantilla rígida",
   "price": 790,
-  "img": "img/gargantilla-solitario-plata.jpg"
+  "img": "img/gargantilla-solitario-plata.jpg",
+  "desc": "Gargantilla rígida de plata 925 con una moissanita ovalada al centro. Minimalista y con brillo de diamante."
  }
 ]

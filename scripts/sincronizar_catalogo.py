@@ -18,22 +18,30 @@ def js(v):
     return json.dumps(v, ensure_ascii=False)
 
 
-def linea(p):
-    campos = [f"id:{js(p['id'])}"]
+def objeto(p):
+    o = {"id": p["id"]}
     if p.get("agotado"):
-        campos.append("agotado:true")
-    campos += [f"name:{js(p['name'])}", f"cat:{js(p['cat'])}", f"material:{js(p['material'])}"]
+        o["agotado"] = True
+    o.update(name=p["name"], cat=p["cat"], material=p["material"])
     if p.get("nota"):
-        campos.append(f"nota:{js(p['nota'])}")
-    campos.append(f"price:{p['price']}")
+        o["nota"] = p["nota"]
+    o["price"] = p["price"]
     if p.get("antes"):
-        campos.append(f"antes:{p['antes']}")
-    campos.append(f"img:{js(p.get('img') or '')}")
+        o["antes"] = p["antes"]
+    o["img"] = p.get("img") or ""
+    if p.get("imgs"):
+        o["imgs"] = list(p["imgs"])
+    if p.get("desc"):
+        o["desc"] = p["desc"]
     if p.get("badge"):
-        campos.append(f"badge:{js(p['badge'])}")
+        o["badge"] = p["badge"]
     if p.get("sample"):
-        campos.append("sample:true")
-    return "  {" + ", ".join(campos) + "}"
+        o["sample"] = True
+    return o
+
+
+def linea(p):
+    return "  {" + ", ".join(f"{k}:{js(v)}" for k, v in objeto(p).items()) + "}"
 
 
 def main():
@@ -52,7 +60,7 @@ def main():
         reales.append({
             "id": d["id"], "name": d["nombre"], "cat": d.get("tipo") or "Collares",
             "material": d.get("material") or "", "nota": d.get("nota") or "", "price": precio, "antes": antes,
-            "img": d.get("img") or "", "badge": d.get("etiqueta") or "",
+            "img": d.get("img") or "", "imgs": [x for x in (d.get("imgs") or []) if x], "desc": d.get("desc") or "", "badge": d.get("etiqueta") or "",
             "agotado": d.get("disponible") is False,
         })
 
@@ -69,7 +77,7 @@ def main():
     html = html[:m.start()] + bloque + html[m.end():]
     open(RUTA, "w", encoding="utf-8").write(html)
     # catalogo.json: la página lo vuelve a leer cada minuto para actualizarse sin recargar
-    objetos = [json.loads(re.sub(r'([{,]\s*)([A-Za-z_]+):', r'\1"\2":', l.strip().rstrip(","))) for l in nuevas]
+    objetos = [objeto(p) for p in reales] + [json.loads(re.sub(r'([{,]\s*)([A-Za-z_]+):', r'\1"\2":', l.strip().rstrip(","))) for l in ejemplos]
     json.dump(objetos, open("catalogo.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Catálogo actualizado: {len(reales)} piezas del panel, {len(ejemplos)} de ejemplo.")
 

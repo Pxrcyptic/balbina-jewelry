@@ -447,6 +447,44 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 #featAdd .cart-ic{width:18px;height:18px}
 .nota-line{margin:3px 0 0;font-size:13px;line-height:1.35;color:#3B2A20}
 .card .nota-line + .mat-line{font-size:10.5px!important;letter-spacing:.08em;text-transform:uppercase;color:#8A7563!important;margin-top:3px}
+
+/* Vista de pieza */
+.card .ph,.card h3{cursor:pointer}
+.pz-scrim{position:fixed;inset:0;z-index:80;background:rgba(40,25,15,.55);display:flex;align-items:center;justify-content:center;padding:24px}
+.pz-scrim[hidden]{display:none}
+.pz{position:relative;background:#FBF7F2;width:min(980px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);box-shadow:0 30px 80px rgba(30,18,10,.35)}
+.pz-close{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,247,242,.92);color:#3B2A20;font-size:28px;line-height:1;cursor:pointer}
+.pz-gal{position:relative;background:#EDE0D5;aspect-ratio:1/1;min-height:0}
+.pz-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pz-track::-webkit-scrollbar{display:none}
+.pz-track>div{flex:0 0 100%;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}
+.pz-track img{width:100%;height:100%;object-fit:cover;display:block}
+.pz-track img.ph-marmol{object-fit:contain}
+.pz-arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,247,242,.9);color:#3B2A20;font-size:30px;line-height:1;cursor:pointer}
+.pz-arr.prev{left:12px}.pz-arr.next{right:12px}.pz-arr[hidden]{display:none}
+.pz-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:7px}
+.pz-dots i{width:7px;height:7px;border-radius:50%;background:rgba(59,42,32,.3)}.pz-dots i.on{background:#3B2A20}
+.pz-info{padding:36px 32px 28px;display:flex;flex-direction:column;gap:10px}
+.pz-cat{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8A7563}
+.pz-info h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px;line-height:1.1;color:#3B2A20}
+.pz-price{margin:0;font-size:20px;font-weight:600;color:#3B2A20}
+.pz-nota{margin:0;font-size:15px;color:#3B2A20}
+.pz-desc{margin:0;font-size:14.5px;line-height:1.6;color:#5A4636}
+.pz-cuida{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.pz-cuida li{font-size:12px;padding:5px 10px;background:#EFE4DA;color:#5A4636}
+.pz-mat{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8A7563}
+.pz-acc{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.pz-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.pz-add .cart-ic{width:18px;height:18px}
+.pz-env{margin:4px 0 0;font-size:12.5px;color:#8A7563}
+@media (max-width:760px){
+  .pz-scrim{padding:0;align-items:stretch}
+  .pz{display:block;max-height:none;height:100%;width:100%}
+  .pz-gal{aspect-ratio:auto;height:min(100vw,62vh)}
+  .pz-info{padding:22px 20px 32px}
+  .pz-info h2{font-size:28px}
+  .pz-arr{display:none}
+}
 </style>
 
 <div class="xmas-bar">Navidad en Balbina · <b id="xmasGratis">Envío gratis desde $1,500</b> a toda la república</div>
@@ -594,6 +632,32 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
   </section>
 </main>
 
+<div class="pz-scrim" id="pzScrim" hidden>
+  <div class="pz" role="dialog" aria-modal="true" aria-labelledby="pzName">
+    <button class="pz-close" type="button" id="pzClose" aria-label="Cerrar">&times;</button>
+    <div class="pz-gal">
+      <div class="pz-track" id="pzTrack"></div>
+      <button class="pz-arr prev" type="button" id="pzPrev" aria-label="Foto anterior">&#8249;</button>
+      <button class="pz-arr next" type="button" id="pzNext" aria-label="Foto siguiente">&#8250;</button>
+      <div class="pz-dots" id="pzDots" aria-hidden="true"></div>
+    </div>
+    <div class="pz-info">
+      <p class="pz-cat" id="pzCat"></p>
+      <h2 id="pzName"></h2>
+      <p class="pz-price" id="pzPrice"></p>
+      <p class="pz-nota" id="pzNota"></p>
+      <p class="pz-desc" id="pzDesc"></p>
+      <ul class="pz-cuida" id="pzCuida"></ul>
+      <p class="pz-mat" id="pzMat"></p>
+      <div class="pz-acc">
+        <button class="btn solid pz-add" type="button" id="pzAdd"></button>
+        <button class="btn ghost" type="button" id="pzVer">Ver mi pedido</button>
+      </div>
+      <p class="pz-env">Apartas aquí y te confirmamos por mensaje.</p>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap foot">
     <div class="foot-brand">
@@ -708,43 +772,43 @@ const PAGO = { banco: "BBVA México", clabe: "012580004780147878", titular: "" }
 
 // Catálogo. price en pesos (número) o null para "Consultar precio". sample:true marca piezas de ejemplo.
 const PRODUCTS = [
-  {id:"anillo-agata", name:"Anillo Ágata", cat:"Anillos", material:"Acero · baño oro 18k", nota:"Piedra natural en diseño orgánico", price:349, img:""},
-  {id:"collar-vintage-plata", name:"Collar Vintage Plata", cat:"Collares", material:"Acero inoxidable", nota:"Cadena gruesa con piedra vino", price:329, img:""},
-  {id:"collar-vintage-oro", name:"Collar Vintage Oro", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cadena gruesa con piedra vino", price:429, img:""},
-  {id:"collar-dije-circon", name:"Collar Dije Circón", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cadena snake · blanco o verde", price:279, img:""},
-  {id:"ear-cuff", name:"Ear Cuff Ondas", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Sin perforación, se ajusta solo", price:369, img:""},
-  {id:"collar-piedra", name:"Collar Piedra Natural", cat:"Collares", material:"Acero · baño oro 18k", nota:"Amatista, turquesa u ojo de tigre", price:449, img:""},
-  {id:"collar-bolitas", name:"Collar Bolitas", cat:"Collares", material:"Acero · baño oro 18k", nota:"Esferas graduadas, se ve macizo", price:649, img:""},
-  {id:"choker-resina", name:"Choker Resina", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cadena gruesa con piedra ovalada", price:479, img:""},
-  {id:"collar-cordon", name:"Collar Cordón", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cordón ajustable con dije grande", price:419, img:""},
-  {id:"aretes-cuadrados", name:"Aretes Cuadrados", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Lisos y brillantes, para diario", price:259, img:""},
-  {id:"aretes-ojo-tigre", name:"Aretes Ojo de Tigre", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Óvalo con piedra, para lucir", price:399, img:""},
-  {id:"collar-coral", name:"Collar Coral", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cuerda con dijes, toque playero", price:279, img:""},
-  {id:"aretes-u", name:"Aretes U", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Abrazan el lóbulo · oro o plata", price:349, img:""},
-  {id:"aretes-concha", name:"Aretes Concha", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Resina blanca con orilla dorada", price:329, img:""},
-  {id:"aretes-carey", name:"Aretes Lágrima Carey", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Resina efecto carey, ligeros", price:399, img:""},
-  {id:"aretes-caramelo", name:"Aretes Caramelo", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Colgantes de resina en 3 colores", price:329, img:""},
-  {id:"collar-gota", name:"Collar Gota", cat:"Collares", material:"Acero · baño oro 18k", nota:"Resina con circonita · blanco o verde", price:339, img:""},
-  {id:"anillo-cruzado", name:"Anillo Cruzado", cat:"Anillos", material:"Acero · baño oro 18k", nota:"Dos tonos: oro y plata", price:379, img:""},
-  {id:"anillo-dos-tonos", name:"Anillo Abierto Dos Tonos", cat:"Anillos", material:"Acero · baño oro 18k", nota:"Ajustable a cualquier dedo", price:279, img:""},
-  {id:"collar-rigido-plata", name:"Collar Rígido Plata", cat:"Collares", material:"Acero · circonita", nota:"Gargantilla rígida con dije brillante", price:369, img:""},
-  {id:"collar-rigido-oro", name:"Collar Rígido Oro", cat:"Collares", material:"Acero · baño oro 18k", nota:"Gargantilla rígida con dije brillante", price:429, img:""},
-  {id:"aretes-gota", name:"Aretes Gota", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Gota dorada con circonita", price:319, img:""},
-  {id:"argollas-esmeralda", name:"Argollas Esmeralda", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Bolitas con circonita verde", price:299, img:""},
-  {id:"collar-ambar", name:"Collar Ámbar", cat:"Collares", material:"Acero · baño oro 18k", nota:"Rígido con dije de resina ámbar", price:499, img:""},
-  {id:"aretes-duo", name:"Aretes Dúo", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Rectángulo y gota de circonita", price:299, img:""},
-  {id:"argollas-gota", name:"Argollas Gota", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Argolla estriada con gota brillante", price:319, img:""},
-  {id:"broquel-gota", name:"Broquel Gota", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Circonita con cierre de tornillo", price:259, img:""},
-  {id:"aretes-ovalo", name:"Aretes Óvalo Brillante", cat:"Aretes", material:"Baño oro 18k", nota:"Argolla con piedra ovalada grande", price:819, img:""},
-  {id:"pulsera-tenis", name:"Pulsera Tenis Moissanita", cat:"Pulseras", material:"Plata 925 · moissanita", nota:"Con certificado GRA", price:799, img:"", badge:"Favorita"},
-  {id:"broqueles-moissanita", name:"Broqueles Moissanita", cat:"Aretes", material:"Plata 925 · moissanita", nota:"Brillo de diamante, para siempre", price:899, img:""},
-  {id:"gargantilla-tenis", name:"Gargantilla Tenis", cat:"Collares", material:"Circonita", nota:"Circonitas en bisel, 40 cm", price:1290, img:""},
-  {id:"collar-ojo-tigre", name:"Collar Ojo de Tigre", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cuentas de piedra natural", price:489, img:""},
-  {id:"collar-malla", name:"Collar Malla Cristal", cat:"Collares", material:"Acero inoxidable", nota:"Dije cuadrado, estilo vintage", price:319, img:""},
-  {id:"anillo-trio", name:"Anillo Trío de Color", cat:"Anillos", material:"Chapado · circonitas", nota:"Abierto · verde, azul o rojo", price:199, img:""},
-  {id:"aretes-vintage-tigre", name:"Aretes Vintage Tigre", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Marco grueso con ojo de tigre", price:299, img:""},
-  {id:"solitario-oro", name:"Gargantilla Solitario", cat:"Collares", material:"Chapa 18k · moissanita", nota:"Moissanita ovalada en gargantilla rígida", price:700, antes:890, img:"img/gargantilla-solitario-oro.jpg"},
-  {id:"solitario-plata", name:"Gargantilla Solitario Plata", cat:"Collares", material:"Plata 925 · moissanita", nota:"Moissanita ovalada en gargantilla rígida", price:790, img:"img/gargantilla-solitario-plata.jpg"}
+  {id:"anillo-agata", name:"Anillo Ágata", cat:"Anillos", material:"Acero · baño oro 18k", nota:"Piedra natural en diseño orgánico", price:349, desc:"Anillo con ágata natural en un diseño orgánico; cada piedra tiene vetas únicas, así que ninguno es igual a otro.", img:""},
+  {id:"collar-vintage-plata", name:"Collar Vintage Plata", cat:"Collares", material:"Acero inoxidable", nota:"Cadena gruesa con piedra vino", price:329, desc:"Cadena gruesa en tono plata con una piedra color vino al centro. Pieza protagonista, ideal sobre blusa lisa o escote abierto.", img:""},
+  {id:"collar-vintage-oro", name:"Collar Vintage Oro", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cadena gruesa con piedra vino", price:429, desc:"Cadena gruesa dorada con una piedra color vino al centro. Pieza protagonista, ideal sobre blusa lisa o escote abierto.", img:""},
+  {id:"collar-dije-circon", name:"Collar Dije Circón", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cadena snake · blanco o verde", price:279, desc:"Cadena tipo snake con dije de circón, disponible en blanco o verde. Delicado para diario y combina con otros collares.", img:""},
+  {id:"ear-cuff", name:"Ear Cuff Ondas", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Sin perforación, se ajusta solo", price:369, desc:"Ear cuff ondulado de 2.2 × 1.3 cm. No necesitas perforación: se desliza en la orilla de la oreja y se ajusta con los dedos.", img:""},
+  {id:"collar-piedra", name:"Collar Piedra Natural", cat:"Collares", material:"Acero · baño oro 18k", nota:"Amatista, turquesa u ojo de tigre", price:449, desc:"Collar con dije de piedra natural; elige amatista, turquesa u ojo de tigre. Cada piedra tiene su propio tono y vetas.", img:""},
+  {id:"collar-bolitas", name:"Collar Bolitas", cat:"Collares", material:"Acero · baño oro 18k", nota:"Esferas graduadas, se ve macizo", price:649, desc:"Collar de esferas graduadas que se ven macizas y brillan con la luz. Funciona solo o en capas con una cadena fina.", img:""},
+  {id:"choker-resina", name:"Choker Resina", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cadena gruesa con piedra ovalada", price:479, desc:"Choker de cadena gruesa con piedra ovalada de resina de 2 cm. Largo 33 cm + 7 cm de extensión para ajustarlo.", img:""},
+  {id:"collar-cordon", name:"Collar Cordón", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cordón ajustable con dije grande", price:419, desc:"Cordón ajustable de 65 cm con dije grande de 4.5 cm. Puedes llevarlo largo o subirlo a la altura que quieras.", img:""},
+  {id:"aretes-cuadrados", name:"Aretes Cuadrados", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Lisos y brillantes, para diario", price:259, desc:"Aretes cuadrados lisos con acabado brillante. Ligeros y discretos, para usarlos todos los días.", img:""},
+  {id:"aretes-ojo-tigre", name:"Aretes Ojo de Tigre", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Óvalo con piedra, para lucir", price:399, desc:"Aretes ovalados con piedra ojo de tigre, de tonos miel y café que cambian con la luz. Para cuando quieres lucirte.", img:""},
+  {id:"collar-coral", name:"Collar Coral", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cuerda con dijes, toque playero", price:279, desc:"Collar de cuerda con dijes en tonos coral, con un toque playero. Ligero y fácil de combinar en verano.", img:""},
+  {id:"aretes-u", name:"Aretes U", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Abrazan el lóbulo · oro o plata", price:349, desc:"Aretes en forma de U que abrazan el lóbulo. Disponibles en oro o plata; se ven modernos y no pesan.", img:""},
+  {id:"aretes-concha", name:"Aretes Concha", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Resina blanca con orilla dorada", price:329, desc:"Aretes en forma de concha de 3.75 × 2.1 cm, en resina blanca con orilla dorada. Ligeros a pesar de su tamaño.", img:""},
+  {id:"aretes-carey", name:"Aretes Lágrima Carey", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Resina efecto carey, ligeros", price:399, desc:"Aretes de lágrima de 2.4 × 1.5 cm en resina efecto carey. Muy ligeros, con un aire vintage que va con todo.", img:""},
+  {id:"aretes-caramelo", name:"Aretes Caramelo", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Colgantes de resina en 3 colores", price:329, desc:"Aretes colgantes de resina de 1.6 × 3.2 cm, en 3 colores tipo caramelo. Divertidos y ligeros.", img:""},
+  {id:"collar-gota", name:"Collar Gota", cat:"Collares", material:"Acero · baño oro 18k", nota:"Resina con circonita · blanco o verde", price:339, desc:"Collar con dije de gota de 2.5 cm en resina con circonita, blanco o verde. Cadena de 47 cm + 5 cm de extensión.", img:""},
+  {id:"anillo-cruzado", name:"Anillo Cruzado", cat:"Anillos", material:"Acero · baño oro 18k", nota:"Dos tonos: oro y plata", price:379, desc:"Anillo de dos bandas cruzadas en oro y plata. Combina con cualquier otra joya porque trae los dos tonos.", img:""},
+  {id:"anillo-dos-tonos", name:"Anillo Abierto Dos Tonos", cat:"Anillos", material:"Acero · baño oro 18k", nota:"Ajustable a cualquier dedo", price:279, desc:"Anillo abierto en dos tonos que se ajusta a cualquier dedo. Fácil de regalar sin saber la talla.", img:""},
+  {id:"collar-rigido-plata", name:"Collar Rígido Plata", cat:"Collares", material:"Acero · circonita", nota:"Gargantilla rígida con dije brillante", price:369, desc:"Gargantilla rígida de 13 cm de diámetro con dije brillante de circonita de 1.6 cm. Se acomoda sola en el cuello.", img:""},
+  {id:"collar-rigido-oro", name:"Collar Rígido Oro", cat:"Collares", material:"Acero · baño oro 18k", nota:"Gargantilla rígida con dije brillante", price:429, desc:"Gargantilla rígida dorada de 13 cm de diámetro con dije brillante de 1.6 cm. Se acomoda sola en el cuello.", img:""},
+  {id:"aretes-gota", name:"Aretes Gota", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Gota dorada con circonita", price:319, desc:"Aretes de gota dorada con circonita, de 1.1 × 2 cm. Elegantes para la oficina o una cena.", img:""},
+  {id:"argollas-esmeralda", name:"Argollas Esmeralda", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Bolitas con circonita verde", price:299, desc:"Argollas de bolitas con circonita verde esmeralda. Un toque de color que se nota sin ser exagerado.", img:""},
+  {id:"collar-ambar", name:"Collar Ámbar", cat:"Collares", material:"Acero · baño oro 18k", nota:"Rígido con dije de resina ámbar", price:499, desc:"Collar rígido con dije de resina color ámbar. Se ve cálido sobre piel bronceada y ropa neutra.", img:""},
+  {id:"aretes-duo", name:"Aretes Dúo", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Rectángulo y gota de circonita", price:299, desc:"Aretes de rectángulo y gota de circonita. Brillan con cualquier movimiento; ideales para eventos.", img:""},
+  {id:"argollas-gota", name:"Argollas Gota", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Argolla estriada con gota brillante", price:319, desc:"Argollas estriadas de 1.9 cm con una gota brillante colgando. Dos estilos en uno: argolla y colgante.", img:""},
+  {id:"broquel-gota", name:"Broquel Gota", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Circonita con cierre de tornillo", price:259, desc:"Broquel de gota con circonita de 0.8 × 1.3 cm y cierre de tornillo, así no se pierde. Perfecto para diario.", img:""},
+  {id:"aretes-ovalo", name:"Aretes Óvalo Brillante", cat:"Aretes", material:"Baño oro 18k", nota:"Argolla con piedra ovalada grande", price:819, desc:"Argolla con una piedra ovalada grande al frente. Pieza llamativa para cuando quieres que se vean.", img:""},
+  {id:"pulsera-tenis", name:"Pulsera Tenis Moissanita", cat:"Pulseras", material:"Plata 925 · moissanita", nota:"Con certificado GRA", price:799, desc:"Pulsera tenis de plata 925 con moissanitas, con certificado GRA. Brillo de diamante que no se opaca.", img:"", badge:"Favorita"},
+  {id:"broqueles-moissanita", name:"Broqueles Moissanita", cat:"Aretes", material:"Plata 925 · moissanita", nota:"Brillo de diamante, para siempre", price:899, desc:"Broqueles de plata 925 con moissanita, una piedra con brillo de diamante que dura para siempre.", img:""},
+  {id:"gargantilla-tenis", name:"Gargantilla Tenis", cat:"Collares", material:"Circonita", nota:"Circonitas en bisel, 40 cm", price:1290, desc:"Gargantilla tenis de 40 cm con circonitas en bisel. Brillo continuo alrededor del cuello, para ocasión especial.", img:""},
+  {id:"collar-ojo-tigre", name:"Collar Ojo de Tigre", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cuentas de piedra natural", price:489, desc:"Collar de cuentas de ojo de tigre de 1 cm con dije de 2.5 cm. Largo 40 cm + 4.5 cm de extensión.", img:""},
+  {id:"collar-malla", name:"Collar Malla Cristal", cat:"Collares", material:"Acero inoxidable", nota:"Dije cuadrado, estilo vintage", price:319, desc:"Collar de malla con dije cuadrado de cristal, estilo vintage. Se ve elegante sobre cuello alto o blusa lisa.", img:""},
+  {id:"anillo-trio", name:"Anillo Trío de Color", cat:"Anillos", material:"Chapado · circonitas", nota:"Abierto · verde, azul o rojo", price:199, desc:"Anillo abierto con tres circonitas de color; elige verde, azul o rojo. Se ajusta al dedo.", img:""},
+  {id:"aretes-vintage-tigre", name:"Aretes Vintage Tigre", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Marco grueso con ojo de tigre", price:299, desc:"Aretes de 2.1 × 2.5 cm con marco dorado grueso y piedra ojo de tigre al centro. Estilo vintage con carácter.", img:""},
+  {id:"solitario-oro", name:"Gargantilla Solitario", cat:"Collares", material:"Chapa 18k · moissanita", nota:"Moissanita ovalada en gargantilla rígida", price:700, antes:890, desc:"Gargantilla rígida dorada con una moissanita ovalada al centro. Minimalista y con brillo de diamante.", img:"img/gargantilla-solitario-oro.jpg"},
+  {id:"solitario-plata", name:"Gargantilla Solitario Plata", cat:"Collares", material:"Plata 925 · moissanita", nota:"Moissanita ovalada en gargantilla rígida", price:790, desc:"Gargantilla rígida de plata 925 con una moissanita ovalada al centro. Minimalista y con brillo de diamante.", img:"img/gargantilla-solitario-plata.jpg"}
 ];
 const MONO = "img/monograma.svg";
 
@@ -808,7 +872,7 @@ $("f-regalo").addEventListener("change", () => { $("regaloMsgField").hidden = !$
 
 // ===== Catálogo =====
 let busqueda = "";
-function toggleBag(id){ if (bag[id]) delete bag[id]; else bag[id] = 1; saveBag(); renderGrid(); renderBag(); }
+function toggleBag(id){ if (bag[id]) delete bag[id]; else bag[id] = 1; saveBag(); renderGrid(); renderBag(); if (piezaAbierta === id) pintarBotonPieza(); }
 // Oferta: si una pieza tiene "antes" (precio anterior) mayor que su precio, se muestra tachado y el precio nuevo en rojo
 function descuento(p){ return p.antes > p.price && p.price > 0 ? Math.round((1 - p.price / p.antes) * 100) : 0; }
 function precioHTML(el, p){
@@ -844,6 +908,10 @@ function makeCard(p){
     add.addEventListener("click", () => toggleBag(p.id));
   }
   if (p.nota) card.append(ph, h, nt, m, pr, add); else card.append(ph, h, m, pr, add);
+  ph.setAttribute("role", "button"); ph.tabIndex = 0; ph.setAttribute("aria-label", "Ver " + p.name);
+  const abrir = () => abrirPieza(p.id);
+  ph.addEventListener("click", abrir); h.addEventListener("click", abrir);
+  ph.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
   return card;
 }
 function renderGrid(){
@@ -880,6 +948,7 @@ function renderExtras(){
   if (fav) {
     const fi = $("featImg"); fi.textContent = "";
     { const im = document.createElement("img"); im.src = fotoDe(fav) || "img/logo-marmol.jpg"; im.alt = fotoDe(fav) ? fav.name + ", " + fav.material : ""; if (!fotoDe(fav)) im.className = "ph-marmol"; im.loading = "lazy"; fi.appendChild(im); }
+    fi.style.cursor = "pointer"; fi.onclick = () => abrirPieza(fav.id); $("featName").style.cursor = "pointer"; $("featName").onclick = () => abrirPieza(fav.id);
     $("featName").textContent = fav.name; $("featMat").textContent = fav.material;
     if (fav.price == null) $("featPrice").textContent = "Consultar precio"; else precioHTML($("featPrice"), fav);
     $("featAdd").disabled = !!fav.agotado; if (fav.agotado) $("featAdd").textContent = "Agotada"; else $("featAdd").innerHTML = CART_SVG + (bag[fav.id] ? " En tu pedido ✓" : " Agregar a mi pedido"); $("featAdd").onclick = fav.agotado ? null : () => toggleBag(fav.id);
@@ -888,6 +957,69 @@ function renderExtras(){
 $("openSearch").addEventListener("click", () => { $("searchBox").hidden = false; filter = "Todo"; rango = null; renderRango();
   [...$("filters").children].forEach(x => x.setAttribute("aria-pressed", String(x.textContent === "Todo"))); renderGrid(); $("catalogo").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("q").focus(), 300); });
 $("q").addEventListener("input", () => { busqueda = $("q").value; renderGrid(); });
+
+// ===== Vista de pieza =====
+let piezaAbierta = null, pzFoco = null, pzPusheado = false;
+function fotosDe(p){
+  if (OCULTAR_FOTOS) return [];
+  return [p.img].concat(Array.isArray(p.imgs) ? p.imgs : []).filter(Boolean);
+}
+function cuidadosDe(p){
+  const m = (p.material || "").toLowerCase();
+  if (m.includes("plata 925")) return ["Plata 925", "Brillo duradero", "Guárdala en su bolsita"];
+  if (m.includes("acero")) return ["No se pone negro", "Resistente al agua", "Hipoalergénico"];
+  return ["Guárdala en su bolsita", "Evita perfume directo"];
+}
+function pintarBotonPieza(){
+  const p = PRODUCTS.find(x => x.id === piezaAbierta); if (!p) return;
+  const b = $("pzAdd");
+  if (p.agotado) { b.disabled = true; b.textContent = "Agotada"; return; }
+  b.disabled = false; b.innerHTML = CART_SVG + (bag[p.id] ? " En tu pedido ✓" : " Agregar a mi pedido");
+}
+function abrirPieza(id, desdeHash){
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  piezaAbierta = id; pzFoco = document.activeElement;
+  const fotos = fotosDe(p), tr = $("pzTrack"), dots = $("pzDots"); tr.textContent = ""; dots.textContent = "";
+  const lista = fotos.length ? fotos : ["img/logo-marmol.jpg"];
+  lista.forEach((src, i) => { const d = document.createElement("div"); const im = document.createElement("img"); im.src = src; im.alt = fotos.length ? p.name + (i ? " (" + (i + 1) + ")" : "") : ""; if (!fotos.length) im.className = "ph-marmol"; d.appendChild(im); tr.appendChild(d); if (lista.length > 1) dots.appendChild(document.createElement("i")); });
+  $("pzPrev").hidden = $("pzNext").hidden = lista.length < 2;
+  marcarPunto();
+  tr.scrollLeft = 0;
+  $("pzCat").textContent = p.cat + (fotos.length ? "" : " · Foto próximamente");
+  $("pzName").textContent = p.name;
+  if (p.price == null) $("pzPrice").textContent = "Consultar precio"; else precioHTML($("pzPrice"), p);
+  $("pzNota").textContent = p.nota || ""; $("pzNota").hidden = !p.nota;
+  $("pzDesc").textContent = p.desc || ""; $("pzDesc").hidden = !p.desc;
+  const ul = $("pzCuida"); ul.textContent = ""; cuidadosDe(p).forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  $("pzMat").textContent = p.material || "";
+  pintarBotonPieza();
+  $("pzScrim").hidden = false; document.body.style.overflow = "hidden";
+  if (!desdeHash) { try { history.pushState({ pieza: id }, "", "#pieza-" + id); pzPusheado = true; } catch (e) { pzPusheado = false; } }
+  setTimeout(() => $("pzClose").focus(), 30);
+}
+function cerrarPieza(desdeHash){
+  if ($("pzScrim").hidden) return;
+  $("pzScrim").hidden = true; document.body.style.overflow = ""; piezaAbierta = null;
+  if (!desdeHash) { if (pzPusheado) { pzPusheado = false; history.back(); } else if (location.hash.startsWith("#pieza-")) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} } }
+  if (pzFoco && pzFoco.focus) pzFoco.focus();
+}
+function marcarPunto(){
+  const tr = $("pzTrack"), w = tr.clientWidth || 1, i = Math.round(tr.scrollLeft / w);
+  [...$("pzDots").children].forEach((d, k) => d.classList.toggle("on", k === i));
+}
+$("pzTrack").addEventListener("scroll", () => requestAnimationFrame(marcarPunto), { passive: true });
+$("pzPrev").addEventListener("click", () => { const tr = $("pzTrack"); tr.scrollBy({ left: -tr.clientWidth, behavior: "smooth" }); });
+$("pzNext").addEventListener("click", () => { const tr = $("pzTrack"); tr.scrollBy({ left: tr.clientWidth, behavior: "smooth" }); });
+$("pzClose").addEventListener("click", () => cerrarPieza());
+$("pzScrim").addEventListener("click", (e) => { if (e.target === $("pzScrim")) cerrarPieza(); });
+$("pzScrim").addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarPieza(); });
+$("pzAdd").addEventListener("click", () => { if (piezaAbierta) toggleBag(piezaAbierta); });
+$("pzVer").addEventListener("click", () => { cerrarPieza(); setTimeout(openBag, 60); });
+window.addEventListener("popstate", () => {
+  const m = location.hash.match(/^#pieza-(.+)$/);
+  if (m) abrirPieza(decodeURIComponent(m[1]), true); else { pzPusheado = false; cerrarPieza(true); }
+});
+(function(){ const m = location.hash.match(/^#pieza-(.+)$/); if (m) setTimeout(() => abrirPieza(decodeURIComponent(m[1]), true), 0); })();
 
 // ===== Bolsa =====
 function bagItems(){ return Object.entries(bag).map(([id, q]) => ({ p: PRODUCTS.find(x => x.id === id), q })).filter(x => x.p && !x.p.agotado); }
