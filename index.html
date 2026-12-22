@@ -1,4 +1,5 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Balbina Jewelry: joyería moderna en acero con baño de oro 18k, plata 925 y moissanita. Aparta en línea y recoge tu pieza."><meta property="og:type" content="website"><meta property="og:title" content="Balbina Jewelry · Everyday luxury"><meta property="og:description" content="Joyería en acero con baño de oro 18k, plata 925 y moissanita. Aparta en línea."><meta property="og:image" content="https://pxrcyptic.github.io/balbina-jewelry/img/compartir.jpg"><meta property="og:url" content="https://pxrcyptic.github.io/balbina-jewelry/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><title>Balbina Jewelry</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Balbina Jewelry: joyería moderna en acero con baño de oro 18k, plata 925 y moissanita. Aparta en línea y recoge tu pieza."><meta property="og:type" content="website"><meta property="og:title" content="Balbina Jewelry · Everyday luxury"><meta property="og:description" content="Joyería en acero con baño de oro 18k, plata 925 y moissanita. Aparta en línea."><meta property="og:image" content="https://pxrcyptic.github.io/balbina-jewelry/img/compartir.jpg"><meta property="og:url" content="https://pxrcyptic.github.io/balbina-jewelry/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="preload" as="image" href="img/t/logo-marmol.webp" type="image/webp">
+<link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><title>Balbina Jewelry</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Balbina Jewelry</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@400;500;600&display=swap"></noscript>
@@ -527,7 +528,6 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 
 <main id="inicio">
   <section class="hero">
-    <img class="hero-bg" src="img/portada.jpg" alt="Dos gargantillas rígidas con moissanita ovalada, una en chapa de oro y otra en plata">
     <div class="snow" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-txt">
@@ -886,11 +886,18 @@ function precioHTML(el, p){
   if (descuento(p)) { const d = document.createElement("del"); d.textContent = "$" + p.antes.toLocaleString("es-MX") + " MXN"; const o = document.createElement("span"); o.className = "oferta"; o.textContent = "$" + p.price.toLocaleString("es-MX") + " MXN"; el.append(d, o); }
   else el.textContent = "$" + p.price.toLocaleString("es-MX") + " MXN";
 }
+// Fotos ligeras: usa img/t/ (tarjetas) o img/w/ (vista grande) en WebP; si no existe, la foto original
+function ligera(im, src, t){
+  const m = /^img\/([^/]+)\.(jpe?g|png)$/i.exec(src || "");
+  if (!m) { im.src = src; return im; }
+  im.onerror = () => { im.onerror = null; im.src = src; };
+  im.src = "img/" + t + "/" + m[1] + ".webp"; im.decoding = "async"; return im;
+}
 function makeCard(p){
   const card = document.createElement("article"); card.className = "card";
   const ph = document.createElement("div"); ph.className = "ph";
-  if (fotoDe(p)) { const im = document.createElement("img"); im.src = fotoDe(p); im.alt = p.name + ", " + p.material; im.loading = "lazy"; ph.appendChild(im); }
-  else { const im = document.createElement("img"); im.src = "img/logo-marmol.jpg"; im.alt = ""; im.loading = "lazy"; im.className = "ph-marmol"; ph.appendChild(im); const f = document.createElement("span"); f.className = "pronto"; f.textContent = "Foto próximamente"; ph.appendChild(f); }
+  if (fotoDe(p)) { const im = ligera(document.createElement("img"), fotoDe(p), "t"); im.alt = p.name + ", " + p.material; im.loading = "lazy"; im.width = 560; im.height = 560; ph.appendChild(im); }
+  else { const im = ligera(document.createElement("img"), "img/logo-marmol.jpg", "t"); im.alt = ""; im.loading = "lazy"; im.width = 560; im.height = 560; im.className = "ph-marmol"; ph.appendChild(im); const f = document.createElement("span"); f.className = "pronto"; f.textContent = "Foto próximamente"; ph.appendChild(f); }
   const badgeText = p.sample ? "Ejemplo" : p.badge;
   if (badgeText) { const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = badgeText; ph.appendChild(bd); }
   const h = document.createElement("h3"); h.textContent = p.name;
@@ -940,8 +947,8 @@ function renderExtras(){
   ["Collares", "Aretes", "Anillos", "Pulseras"].forEach(c => {
     const ps = PRODUCTS.filter(p => p.cat === c), foto = fotoDe(ps.find(p => fotoDe(p) && !p.sample) || ps.find(p => fotoDe(p)));
     const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.setAttribute("aria-label", "Ver " + c.toLowerCase());
-    if (foto) { const im = document.createElement("img"); im.className = "ph-img"; im.src = foto; im.alt = ""; im.loading = "lazy"; b.appendChild(im); }
-    else { const im = document.createElement("img"); im.className = "ph-img"; im.src = "img/logo-marmol.jpg"; im.alt = ""; im.loading = "lazy"; b.appendChild(im); }
+    if (foto) { const im = ligera(document.createElement("img"), foto, "t"); im.className = "ph-img"; im.alt = ""; im.loading = "lazy"; im.width = 560; im.height = 560; b.appendChild(im); }
+    else { const im = ligera(document.createElement("img"), "img/logo-marmol.jpg", "t"); im.className = "ph-img"; im.alt = ""; im.loading = "lazy"; im.width = 560; im.height = 560; b.appendChild(im); }
     const l = document.createElement("span"); l.className = "lbl"; const bb = document.createElement("b"); bb.textContent = c; const sp = document.createElement("span"); sp.textContent = "Comprar " + c.toLowerCase();
     l.append(bb, sp); b.appendChild(l); b.addEventListener("click", () => irACategoria(c)); t.appendChild(b);
   });
@@ -953,7 +960,7 @@ function renderExtras(){
   $("favorita").hidden = !fav;
   if (fav) {
     const fi = $("featImg"); fi.textContent = "";
-    { const im = document.createElement("img"); im.src = fotoDe(fav) || "img/logo-marmol.jpg"; im.alt = fotoDe(fav) ? fav.name + ", " + fav.material : ""; if (!fotoDe(fav)) im.className = "ph-marmol"; im.loading = "lazy"; fi.appendChild(im); }
+    { const im = ligera(document.createElement("img"), fotoDe(fav) || "img/logo-marmol.jpg", "w"); im.alt = fotoDe(fav) ? fav.name + ", " + fav.material : ""; if (!fotoDe(fav)) im.className = "ph-marmol"; im.loading = "lazy"; fi.appendChild(im); }
     fi.style.cursor = "pointer"; fi.onclick = () => abrirPieza(fav.id); $("featName").style.cursor = "pointer"; $("featName").onclick = () => abrirPieza(fav.id);
     $("featName").textContent = fav.name; $("featMat").textContent = fav.material;
     if (fav.price == null) $("featPrice").textContent = "Consultar precio"; else precioHTML($("featPrice"), fav);
@@ -987,7 +994,7 @@ function abrirPieza(id, desdeHash){
   piezaAbierta = id; pzFoco = document.activeElement;
   const fotos = fotosDe(p), tr = $("pzTrack"), dots = $("pzDots"); tr.textContent = ""; dots.textContent = "";
   const lista = fotos.length ? fotos : ["img/logo-marmol.jpg", "img/logo-cafe.jpg", "img/logo-arena.jpg"];
-  lista.forEach((src, i) => { const d = document.createElement("div"); const im = document.createElement("img"); im.src = src; im.alt = fotos.length ? p.name + (i ? " (" + (i + 1) + ")" : "") : ""; if (!fotos.length) im.className = "ph-marmol"; d.appendChild(im); tr.appendChild(d); if (lista.length > 1) dots.appendChild(document.createElement("i")); });
+  lista.forEach((src, i) => { const d = document.createElement("div"); const im = ligera(document.createElement("img"), src, "w"); if (i) im.loading = "lazy"; im.alt = fotos.length ? p.name + (i ? " (" + (i + 1) + ")" : "") : ""; if (!fotos.length) im.className = "ph-marmol"; d.appendChild(im); tr.appendChild(d); if (lista.length > 1) dots.appendChild(document.createElement("i")); });
   $("pzPrev").hidden = $("pzNext").hidden = lista.length < 2;
   marcarPunto();
   tr.scrollLeft = 0;

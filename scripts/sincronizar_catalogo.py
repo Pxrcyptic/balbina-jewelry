@@ -8,8 +8,11 @@ Las piezas de ejemplo (sample:true) que ya estaban en la tienda se conservan al 
 existan en el panel; para quitarlas, bórralas a mano de index.html.
 """
 import json
+import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 RUTA = "index.html"
 
@@ -80,6 +83,12 @@ def main():
     objetos = [objeto(p) for p in reales] + [json.loads(re.sub(r'([{,]\s*)([A-Za-z_]+):', r'\1"\2":', l.strip().rstrip(","))) for l in ejemplos]
     json.dump(objetos, open("catalogo.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Catálogo actualizado: {len(reales)} piezas del panel, {len(ejemplos)} de ejemplo.")
+    # Versiones ligeras de las fotos (WebP) para que la página cargue rápido
+    try:
+        import optimizar_fotos
+        optimizar_fotos.main()
+    except Exception as e:  # si falla, la página usa las fotos originales
+        print("Aviso: no se crearon las versiones ligeras de las fotos:", e)
 
 
 if __name__ == "__main__":
