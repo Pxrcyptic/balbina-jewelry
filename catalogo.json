@@ -236,8 +236,11 @@
   "material": "Acero · baño oro 18k",
   "nota": "Rígido con dije de resina ámbar",
   "price": 499,
-  "img": "",
-  "desc": "Collar rígido con dije de resina color ámbar. Se ve cálido sobre piel bronceada y ropa neutra."
+  "img": "img/collar-ambar.jpg",
+  "desc": "Collar rígido con dije de resina color ámbar. Se ve cálido sobre piel bronceada y ropa neutra.",
+  "imgs": [
+   "img/collar-ambar-2.jpg"
+  ]
  },
  {
   "id": "aretes-duo",
@@ -246,8 +249,11 @@
   "material": "Acero · baño oro 18k",
   "nota": "Rectángulo y gota de circonita",
   "price": 299,
-  "img": "",
-  "desc": "Aretes de rectángulo y gota de circonita. Brillan con cualquier movimiento; ideales para eventos."
+  "img": "img/aretes-duo.jpg",
+  "desc": "Aretes de rectángulo y gota de circonita. Brillan con cualquier movimiento; ideales para eventos.",
+  "imgs": [
+   "img/aretes-duo-2.jpg"
+  ]
  },
  {
   "id": "argollas-gota",
@@ -256,8 +262,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Argolla estriada con gota brillante",
   "price": 319,
-  "img": "",
-  "desc": "Argollas estriadas de 1.9 cm con una gota brillante colgando. Dos estilos en uno: argolla y colgante."
+  "img": "img/argollas-gota.jpg",
+  "desc": "Argollas doradas con textura y zirconias de dos cortes, pera y marquesa. Diseño asimétrico con brillo y personalidad."
  },
  {
   "id": "broquel-gota",
@@ -276,8 +282,8 @@
   "material": "Baño oro 18k",
   "nota": "Argolla con piedra ovalada grande",
   "price": 819,
-  "img": "",
-  "desc": "Argolla con una piedra ovalada grande al frente. Pieza llamativa para cuando quieres que se vean."
+  "img": "img/aretes-ovalo.jpg",
+  "desc": "Arracadas doradas con zirconia de corte ovalado en diseño colgante. Elegantes de día y llamativas de noche."
  },
  {
   "id": "pulsera-tenis",
@@ -347,7 +353,7 @@
   "material": "Acero · baño oro 18k",
   "nota": "Marco grueso con ojo de tigre",
   "price": 299,
-  "img": "",
+  "img": "img/aretes-vintage-tigre.jpg",
   "desc": "Aretes de 2.1 × 2.5 cm con marco dorado grueso y piedra ojo de tigre al centro. Estilo vintage con carácter."
  },
  {
