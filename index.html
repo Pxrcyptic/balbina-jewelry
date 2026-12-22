@@ -463,7 +463,7 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 .pz-arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,247,242,.9);color:#3B2A20;font-size:30px;line-height:1;cursor:pointer}
 .pz-arr.prev{left:12px}.pz-arr.next{right:12px}.pz-arr[hidden]{display:none}
 .pz-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:7px}
-.pz-dots i{width:7px;height:7px;border-radius:50%;background:rgba(59,42,32,.3)}.pz-dots i.on{background:#3B2A20}
+.pz-dots i{width:7px;height:7px;border-radius:50%;background:rgba(251,247,242,.75);box-shadow:0 0 0 1px rgba(59,42,32,.35)}.pz-dots i.on{background:#3B2A20;box-shadow:0 0 0 1px rgba(251,247,242,.8)}
 .pz-info{padding:36px 32px 28px;display:flex;flex-direction:column;gap:10px}
 .pz-cat{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8A7563}
 .pz-info h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px;line-height:1.1;color:#3B2A20}
@@ -980,7 +980,7 @@ function abrirPieza(id, desdeHash){
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   piezaAbierta = id; pzFoco = document.activeElement;
   const fotos = fotosDe(p), tr = $("pzTrack"), dots = $("pzDots"); tr.textContent = ""; dots.textContent = "";
-  const lista = fotos.length ? fotos : ["img/logo-marmol.jpg"];
+  const lista = fotos.length ? fotos : ["img/logo-marmol.jpg", "img/logo-cafe.jpg", "img/logo-arena.jpg"];
   lista.forEach((src, i) => { const d = document.createElement("div"); const im = document.createElement("img"); im.src = src; im.alt = fotos.length ? p.name + (i ? " (" + (i + 1) + ")" : "") : ""; if (!fotos.length) im.className = "ph-marmol"; d.appendChild(im); tr.appendChild(d); if (lista.length > 1) dots.appendChild(document.createElement("i")); });
   $("pzPrev").hidden = $("pzNext").hidden = lista.length < 2;
   marcarPunto();
