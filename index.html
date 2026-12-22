@@ -769,7 +769,7 @@ const ENVIO = { nacional: 199, local: 90, localZona: "San Pedro Garza García", 
 // Por ahora: entregas solo para recoger y sin la sección de ideas de regalo. Cambia a false / true para regresarlas.
 const SOLO_RECOGER = true;
 // Mientras llega la mercancía: true = todas las piezas muestran el logo en mármol. Cambiar a false para mostrar las fotos.
-const FOTOS_OCULTAS = ["img/gargantilla-solitario-oro.jpg", "img/gargantilla-solitario-plata.jpg"];
+const FOTOS_OCULTAS = [];
 const fotoDe = (p) => { const f = (p && p.img) || ""; return FOTOS_OCULTAS.includes(f) ? "" : f; };
 const MOSTRAR_REGALOS = false;
 // Pedidos: dirección de la aplicación web de Google Apps Script que guarda cada apartado en la hoja "Balbina - Pedidos de la tienda". Vacío = no se guarda.
@@ -814,9 +814,7 @@ const PRODUCTS = [
   {id:"collar-ojo-tigre", name:"Collar Ojo de Tigre", cat:"Collares", material:"Acero · baño oro 18k", nota:"Cuentas de piedra natural", price:489, desc:"Collar de cuentas de ojo de tigre de 1 cm con dije de 2.5 cm. Largo 40 cm + 4.5 cm de extensión.", img:""},
   {id:"collar-malla", name:"Collar Malla Cristal", cat:"Collares", material:"Acero inoxidable", nota:"Dije cuadrado, estilo vintage", price:319, desc:"Collar de malla con dije cuadrado de cristal, estilo vintage. Se ve elegante sobre cuello alto o blusa lisa.", img:""},
   {id:"anillo-trio", name:"Anillo Trío de Color", cat:"Anillos", material:"Chapado · circonitas", nota:"Abierto · verde, azul o rojo", price:199, desc:"Anillo abierto con tres circonitas de color; elige verde, azul o rojo. Se ajusta al dedo.", img:""},
-  {id:"aretes-vintage-tigre", name:"Aretes Vintage Tigre", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Marco grueso con ojo de tigre", price:299, desc:"Aretes de 2.1 × 2.5 cm con marco dorado grueso y piedra ojo de tigre al centro. Estilo vintage con carácter.", img:"img/aretes-vintage-tigre.jpg"},
-  {id:"solitario-oro", name:"Gargantilla Solitario", cat:"Collares", material:"Chapa 18k · moissanita", nota:"Moissanita ovalada en gargantilla rígida", price:700, antes:890, desc:"Gargantilla rígida dorada con una moissanita ovalada al centro. Minimalista y con brillo de diamante.", img:"img/gargantilla-solitario-oro.jpg"},
-  {id:"solitario-plata", name:"Gargantilla Solitario Plata", cat:"Collares", material:"Plata 925 · moissanita", nota:"Moissanita ovalada en gargantilla rígida", price:790, desc:"Gargantilla rígida de plata 925 con una moissanita ovalada al centro. Minimalista y con brillo de diamante.", img:"img/gargantilla-solitario-plata.jpg"}
+  {id:"aretes-vintage-tigre", name:"Aretes Vintage Tigre", cat:"Aretes", material:"Acero · baño oro 18k", nota:"Marco grueso con ojo de tigre", price:299, desc:"Aretes de 2.1 × 2.5 cm con marco dorado grueso y piedra ojo de tigre al centro. Estilo vintage con carácter.", img:"img/aretes-vintage-tigre.jpg"}
 ];
 const MONO = "img/monograma.svg";
 

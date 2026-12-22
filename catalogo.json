@@ -355,26 +355,5 @@
   "price": 299,
   "img": "img/aretes-vintage-tigre.jpg",
   "desc": "Aretes de 2.1 × 2.5 cm con marco dorado grueso y piedra ojo de tigre al centro. Estilo vintage con carácter."
- },
- {
-  "id": "solitario-oro",
-  "name": "Gargantilla Solitario",
-  "cat": "Collares",
-  "material": "Chapa 18k · moissanita",
-  "nota": "Moissanita ovalada en gargantilla rígida",
-  "price": 700,
-  "antes": 890,
-  "img": "img/gargantilla-solitario-oro.jpg",
-  "desc": "Gargantilla rígida dorada con una moissanita ovalada al centro. Minimalista y con brillo de diamante."
- },
- {
-  "id": "solitario-plata",
-  "name": "Gargantilla Solitario Plata",
-  "cat": "Collares",
-  "material": "Plata 925 · moissanita",
-  "nota": "Moissanita ovalada en gargantilla rígida",
-  "price": 790,
-  "img": "img/gargantilla-solitario-plata.jpg",
-  "desc": "Gargantilla rígida de plata 925 con una moissanita ovalada al centro. Minimalista y con brillo de diamante."
  }
 ]
