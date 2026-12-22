@@ -53,6 +53,8 @@ def main():
     m = re.search(r"const PRODUCTS = \[\n(.*?)\n\];\n", html, re.S)
     if not m:
         sys.exit("No encontré const PRODUCTS en index.html")
+    # Si la tienda tiene los precios ocultos, no se publica ningún precio (ni en index.html ni en catalogo.json)
+    ocultar = re.search(r"const MOSTRAR_PRECIOS = false;", html) is not None
 
     reales = []
     for d in sorted(piezas, key=lambda x: -(x.get("creado") or 0)):
@@ -60,6 +62,8 @@ def main():
             continue
         precio = int(round(d["precio"]))
         antes = int(round(d["antes"])) if (d.get("antes") or 0) > precio else 0
+        if ocultar:
+            precio, antes = None, 0
         reales.append({
             "id": d["id"], "name": d["nombre"], "cat": d.get("tipo") or "Collares",
             "material": d.get("material") or "", "nota": d.get("nota") or "", "price": precio, "antes": antes,
@@ -82,7 +86,8 @@ def main():
     # catalogo.json: la página lo vuelve a leer cada minuto para actualizarse sin recargar
     objetos = [objeto(p) for p in reales] + [json.loads(re.sub(r'([{,]\s*)([A-Za-z_]+):', r'\1"\2":', l.strip().rstrip(","))) for l in ejemplos]
     json.dump(objetos, open("catalogo.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"Catálogo actualizado: {len(reales)} piezas del panel, {len(ejemplos)} de ejemplo.")
+    print(f"Catálogo actualizado: {len(reales)} piezas del panel, {len(ejemplos)} de ejemplo."
+          + (" Precios ocultos (MOSTRAR_PRECIOS = false)." if ocultar else ""))
     # Versiones ligeras de las fotos (WebP) para que la página cargue rápido
     try:
         import optimizar_fotos
