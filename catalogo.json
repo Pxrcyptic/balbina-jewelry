@@ -237,10 +237,10 @@
   "nota": "Rígido con dije de resina ámbar",
   "price": null,
   "img": "img/collar-ambar.jpg",
-  "desc": "Collar rígido con dije de resina color ámbar. Se ve cálido sobre piel bronceada y ropa neutra.",
   "imgs": [
    "img/collar-ambar-2.jpg"
-  ]
+  ],
+  "desc": "Collar rígido con dije de resina color ámbar. Se ve cálido sobre piel bronceada y ropa neutra."
  },
  {
   "id": "aretes-duo",
@@ -250,10 +250,10 @@
   "nota": "Rectángulo y gota de circonita",
   "price": null,
   "img": "img/aretes-duo.jpg",
-  "desc": "Aretes de rectángulo y gota de circonita. Brillan con cualquier movimiento; ideales para eventos.",
   "imgs": [
    "img/aretes-duo-2.jpg"
-  ]
+  ],
+  "desc": "Aretes de rectángulo y gota de circonita. Brillan con cualquier movimiento; ideales para eventos."
  },
  {
   "id": "argollas-gota",
@@ -283,7 +283,8 @@
   "nota": "Argolla con piedra ovalada grande",
   "price": null,
   "img": "img/aretes-ovalo.jpg",
-  "desc": "Arracadas doradas con zirconia de corte ovalado en diseño colgante. Elegantes de día y llamativas de noche."
+  "desc": "Arracadas doradas con zirconia de corte ovalado en diseño colgante. Elegantes de día y llamativas de noche.",
+  "badge": "Nuevo"
  },
  {
   "id": "pulsera-tenis",
@@ -293,8 +294,8 @@
   "nota": "Con certificado GRA",
   "price": null,
   "img": "",
-  "badge": "Favorita",
-  "desc": "Pulsera tenis de plata 925 con moissanitas, con certificado GRA. Brillo de diamante que no se opaca."
+  "desc": "Pulsera tenis de plata 925 con moissanitas, con certificado GRA. Brillo de diamante que no se opaca.",
+  "badge": "Favorita"
  },
  {
   "id": "broqueles-moissanita",
