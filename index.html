@@ -158,7 +158,7 @@ form.apartado{display:grid;gap:16px}
 .result .actions{display:grid;gap:8px}
 .result .actions .btn{width:100%}
 .form-title{font-size:26px;padding-top:24px;border-top:1px solid var(--linea)}
-/* Navidad: verde pino + dorado de marca, nieve dorada en el hero, tarjetas de regalo con listón */
+/* Temporada: banda superior, destellos en el hero (Año Nuevo; antes nieve de Navidad) y tarjetas de regalo */
 :root{--pino:#24392E;--pino-2:#31503F}
 .xmas-bar{background:var(--pino);color:var(--marfil);text-align:center;font-size:13px;padding:8px 16px;letter-spacing:.03em}
 .xmas-bar b{color:var(--oro);font-weight:600}
@@ -369,6 +369,10 @@ footer .foot a:hover{color:#000!important}
 @keyframes mecer{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
 @media (max-width:760px){.hero .snow{display:block!important;bottom:auto;height:100vw}}
 @media (prefers-reduced-motion:reduce){.copo,.copo svg{animation:none!important}}
+.destello{position:absolute;display:block;color:#E9CF94;filter:drop-shadow(0 0 6px rgba(233,207,148,.8));animation:titila ease-in-out infinite;will-change:transform,opacity}
+.destello svg{display:block;width:100%;height:100%}
+@keyframes titila{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.destello{animation:none!important}}
 
 /* ===== Imágenes de marca ===== */
 .brand-band{position:relative;margin-top:56px;height:clamp(280px,36vw,460px);overflow:hidden;background:#8B6B55}
@@ -496,7 +500,7 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 .tile img[src$="logo-marmol.jpg"]{transform:none!important;background:#EDE0D5}
 </style>
 
-<div class="xmas-bar">Navidad en Balbina · <b id="xmasGratis">Envío gratis desde $1,500</b> a toda la república</div>
+<div class="xmas-bar">Feliz 2027 · <b id="xmasGratis">Nuevas piezas para empezar el año</b></div>
 <header class="top">
   <div class="wrap hdr">
     <nav class="links" aria-label="Secciones">
@@ -531,9 +535,9 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
     <div class="snow" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-txt">
-        <p class="eyebrow">Colección Navidad</p>
-        <h1>Regala <em>everyday luxury.</em></h1>
-        <p class="lead">Joyas en acero con baño de oro 18k, plata 925 y moissanita, en su empaque Balbina y listas para regalar.</p>
+        <p class="eyebrow">Fin de año</p>
+        <h1>New year, <em>new shine.</em></h1>
+        <p class="lead">Piezas que brillan a medianoche y siguen contigo todo el año. Acero con baño de oro 18k, plata 925 y moissanita.</p>
         <div class="actions">
           <a class="btn solid" href="#regalos">Ideas de regalo</a>
           <a class="btn ghost" href="#catalogo">Ver catálogo</a>
@@ -585,7 +589,7 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 
   <section class="regalos" id="regalos">
     <div class="wrap">
-      <p class="eyebrow">Navidad</p>
+      <p class="eyebrow">Año Nuevo</p>
       <h2>Ideas de regalo</h2>
       <p class="sub">Elige un presupuesto y te mostramos las piezas.</p>
       <div class="gift-grid" id="giftGrid"></div>
@@ -848,9 +852,9 @@ cats.forEach(c => {
   $("filters").appendChild(b);
 });
 if (!PRODUCTS.some(p => p.sample)) $("sampleNote").hidden = true;
-$("xmasGratis").textContent = ENVIO.gratisDesde ? "Envío gratis desde " + money(ENVIO.gratisDesde) : "Envíos";
+// Banda de temporada (Año Nuevo): texto fijo en el HTML
 
-// ===== Ideas de regalo (Navidad) =====
+// ===== Ideas de regalo =====
 const RANGOS = [
   {id:"r1", t:"Menos de $500", min:0, max:499.99},
   {id:"r2", t:"De $500 a $1,000", min:500, max:1000},
@@ -1201,15 +1205,13 @@ if (!MOSTRAR_REGALOS || !MOSTRAR_PRECIOS) {
   $("regalos").hidden = true;
   document.querySelectorAll('.links a[href="#regalos"]').forEach(a => a.remove());
   const hb = document.querySelectorAll(".hero .actions a");
-  hb[0].href = "#catalogo"; hb[0].textContent = "Ver catálogo";
+  hb[0].href = "#nuevos"; hb[0].textContent = "Ver lo nuevo";
   hb[1].href = "#como-apartar"; hb[1].textContent = "Cómo apartar";
 }
 if (SOLO_RECOGER) {
   $("f-recoger").checked = true;
   ["f-nacional", "f-local"].forEach(id => { $(id).closest("label").hidden = true; });
   $("dirFields").style.display = "none";
-  const bar = document.querySelector(".xmas-bar"); bar.textContent = "Navidad en Balbina · ";
-  const bb = document.createElement("b"); bb.textContent = "Aparta en línea y recoge tu pieza"; bar.appendChild(bb);
   $("envInfo").textContent = "Por ahora las entregas son solo para recoger en un punto acordado, sin costo. Cada pieza va en su empaque Balbina.";
   $("envInfo").previousElementSibling.textContent = "Entrega";
   document.querySelector('.links a[href="#envios"]').textContent = "Entrega y cuidados";
@@ -1254,23 +1256,19 @@ setInterval(() => { if (!document.hidden) revisarCatalogo(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) revisarCatalogo(); });
 revisarCatalogo();
 
-// ===== Copos de nieve en el banner =====
+// ===== Destellos de Año Nuevo en el banner =====
 (function(){
   const quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const zona = document.querySelector(".hero .snow"); if (!zona) return;
-  const copo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.2L7 9.2 6 5.8M20.4 13.8L17 14.8l1 3.4M3.6 13.8L7 14.8l-1 3.4M20.4 10.2L17 9.2l1-3.4"/></svg>';
-  const n = innerWidth < 760 ? 14 : 26;
-  const ajustar = () => zona.style.setProperty("--alto", zona.clientHeight + "px");
-  ajustar(); addEventListener("resize", ajustar);
+  const estrella = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5z"/></svg>';
+  const n = innerWidth < 760 ? 16 : 30;
   for (let i = 0; i < n; i++) {
-    const c = document.createElement("span"); c.className = "copo"; c.setAttribute("aria-hidden", "true"); c.innerHTML = copo;
-    const t = 10 + Math.random() * 18, dur = 9 + Math.random() * 10;
-    if (quieto) c.style.top = (5 + Math.random() * 85) + "%";
-    c.style.left = (Math.random() * 100) + "%"; c.style.width = c.style.height = t + "px";
-    c.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
-    c.style.animationDuration = dur + "s"; c.style.animationDelay = (-Math.random() * dur) + "s";
-    c.style.setProperty("--giro", (Math.random() < .5 ? -1 : 1) * (90 + Math.random() * 270) + "deg");
-    c.firstChild.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+    const c = document.createElement("span"); c.className = "destello"; c.setAttribute("aria-hidden", "true"); c.innerHTML = estrella;
+    const t = 8 + Math.random() * 18, dur = 1.8 + Math.random() * 2.5;
+    c.style.width = c.style.height = t + "px";
+    c.style.left = (Math.random() * 100) + "%"; c.style.top = (4 + Math.random() * 88) + "%";
+    if (quieto) c.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+    else { c.style.animationDuration = dur + "s"; c.style.animationDelay = (-Math.random() * dur) + "s"; }
     zona.appendChild(c);
   }
 })();
