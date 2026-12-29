@@ -498,6 +498,31 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 .tile .lbl b{color:#3B2A20!important}
 .tile .lbl span{color:#3B2A20!important;border-bottom-color:#3B2A20!important}
 .tile img[src$="logo-marmol.jpg"]{transform:none!important;background:#EDE0D5}
+
+/* ===== Portada de Año Nuevo: foto de campaña sobre piedra travertino ===== */
+.ny{position:relative;overflow:hidden;background:#E6D6C3 url("img/w/fondo-travertino.webp") center/cover;color:#3B2A20}
+.ny .in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:48px 32px}
+.ny .eyebrow{color:#8E6E45;letter-spacing:.3em;font-size:12px;text-transform:uppercase;margin:0 0 14px}
+.ny h1{font-family:var(--display);font-weight:300;font-size:clamp(48px,6vw,84px);line-height:1.02;margin:0;color:#3B2A20}
+.ny h1 em{font-style:italic}
+.ny .lead{color:#5E4A3B;font-size:16px;line-height:1.6;max-width:440px;margin:18px 0 0}
+.ny .act{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.ny .act a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font-size:14px;letter-spacing:.06em;text-decoration:none;border:1px solid #3B2A20}
+.ny .act a.s{background:#3B2A20;color:#FBF4EA}
+.ny .act a.g{color:#3B2A20;background:rgba(255,255,255,.35)}
+.ny .act a:focus-visible{outline:2px solid #3B2A20;outline-offset:3px}
+.ny picture{justify-self:end;display:block}
+.ny img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 230px);box-shadow:0 22px 50px rgba(59,42,32,.28)}
+@media (max-width:760px){
+  .ny .in{grid-template-columns:1fr;gap:0;padding:0}
+  .ny picture{order:-1;justify-self:stretch}
+  .ny img{width:100%;max-height:none;box-shadow:none}
+  .ny .txt{padding:24px 16px 32px;text-align:center}
+  .ny h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ny .lead{margin:0 auto}
+  .ny .act{justify-content:center}
+  .ny .act a{flex:1}
+}
 </style>
 
 <div class="xmas-bar">Feliz 2027 · <b id="xmasGratis">Nuevas piezas para empezar el año</b></div>
@@ -531,18 +556,18 @@ footer .foot-brand p,footer .foot-bottom a,footer .foot-bottom *{color:#F6EDE4!i
 </header>
 
 <main id="inicio">
-  <section class="hero">
-    <div class="snow" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="hero-txt">
+  <section class="ny" id="portada" aria-labelledby="nyTit">
+    <div class="in">
+      <div class="txt">
         <p class="eyebrow">Fin de año</p>
-        <h1>New year, <em>new shine.</em></h1>
+        <h1 id="nyTit">New year, <em>new shine.</em></h1>
         <p class="lead">Piezas que brillan a medianoche y siguen contigo todo el año. Acero con baño de oro 18k, plata 925 y moissanita.</p>
-        <div class="actions">
-          <a class="btn solid" href="#regalos">Ideas de regalo</a>
-          <a class="btn ghost" href="#catalogo">Ver catálogo</a>
-        </div>
+        <div class="act"><a class="s" href="#nuevos">Ver lo nuevo</a><a class="g" href="#como-apartar">Cómo apartar</a></div>
       </div>
+      <picture>
+        <source type="image/webp" srcset="img/w/ano-nuevo.webp 750w, img/ano-nuevo-xl.webp 1086w" sizes="(max-width:760px) 100vw, 430px">
+        <img src="img/ano-nuevo.jpg" width="1086" height="1448" fetchpriority="high" decoding="async" alt="Feliz Año Nuevo de Balbina Jewelry: aretes dorados con perla y con resina carey, argollas cuadradas y collar de esferas sobre piedra, junto a una copa de champaña">
+      </picture>
     </div>
   </section>
 
@@ -1205,8 +1230,7 @@ if (!MOSTRAR_REGALOS || !MOSTRAR_PRECIOS) {
   $("regalos").hidden = true;
   document.querySelectorAll('.links a[href="#regalos"]').forEach(a => a.remove());
   const hb = document.querySelectorAll(".hero .actions a");
-  hb[0].href = "#nuevos"; hb[0].textContent = "Ver lo nuevo";
-  hb[1].href = "#como-apartar"; hb[1].textContent = "Cómo apartar";
+  if (hb.length > 1) { hb[0].href = "#nuevos"; hb[0].textContent = "Ver lo nuevo"; hb[1].href = "#como-apartar"; hb[1].textContent = "Cómo apartar"; }
 }
 if (SOLO_RECOGER) {
   $("f-recoger").checked = true;
