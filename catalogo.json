@@ -1,5 +1,19 @@
 [
  {
+  "id": "collar-mocha",
+  "name": "Collar Gota Mocha",
+  "cat": "Collares",
+  "material": "Acero · baño de oro",
+  "nota": "Cadena de esferas con gota chocolate",
+  "price": null,
+  "img": "img/collar-mocha.jpg",
+  "imgs": [
+   "img/collar-mocha-2.jpg"
+  ],
+  "desc": "Collar de inspiración vintage con cadena de esferas doradas y colgante en forma de gota, con un detalle central en tono chocolate. Acero inoxidable con baño de oro.",
+  "badge": "Nuevo"
+ },
+ {
   "id": "aretes-ivory",
   "name": "Aretes Gota Marfil",
   "cat": "Aretes",
@@ -47,8 +61,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Cadena snake · blanco o verde",
   "price": null,
-  "img": "",
-  "desc": "Cadena tipo snake con dije de circón, disponible en blanco o verde. Delicado para diario y combina con otros collares."
+  "img": "img/collar-dije-circon.jpg",
+  "desc": "Collar de cadena fina dorada con colgante circular y zirconia de corte rectangular. Baño de oro; disponible en transparente y verde esmeralda."
  },
  {
   "id": "ear-cuff",
@@ -77,8 +91,11 @@
   "material": "Acero · baño oro 18k",
   "nota": "Esferas graduadas, se ve macizo",
   "price": null,
-  "img": "",
-  "desc": "Collar de esferas graduadas que se ven macizas y brillan con la luz. Funciona solo o en capas con una cadena fina."
+  "img": "img/collar-bolitas.jpg",
+  "imgs": [
+   "img/collar-bolitas-2.jpg"
+  ],
+  "desc": "Collar de esferas doradas en tamaños graduales, con acabado pulido de alto brillo y cierre ajustable. Acero inoxidable con chapa de oro 18k y recubrimiento PVD."
  },
  {
   "id": "choker-resina",
@@ -97,8 +114,8 @@
   "material": "Acero · baño oro 18k",
   "nota": "Cordón ajustable con dije grande",
   "price": null,
-  "img": "",
-  "desc": "Cordón ajustable de 65 cm con dije grande de 4.5 cm. Puedes llevarlo largo o subirlo a la altura que quieras."
+  "img": "img/collar-cordon.jpg",
+  "desc": "Collar con cordón negro encerado y ajustable, y dije dorado de silueta orgánica con acabado pulido. Acero inoxidable con baño de oro 18k."
  },
  {
   "id": "aretes-cuadrados",
@@ -117,8 +134,11 @@
   "material": "Acero · baño oro 18k",
   "nota": "Óvalo con piedra, para lucir",
   "price": null,
-  "img": "",
-  "desc": "Aretes ovalados con piedra ojo de tigre, de tonos miel y café que cambian con la luz. Para cuando quieres lucirte."
+  "img": "img/aretes-ojo-tigre.jpg",
+  "imgs": [
+   "img/aretes-ojo-tigre-2.jpg"
+  ],
+  "desc": "Aretes de diseño ovalado con piedra ojo de tigre en tonos marrón y ámbar, enmarcada por un acabado dorado brillante. Acero inoxidable, resistentes al agua."
  },
  {
   "id": "collar-coral",
@@ -138,6 +158,9 @@
   "nota": "Cierre click · dorado o plateado",
   "price": null,
   "img": "img/aretes-u.jpg",
+  "imgs": [
+   "img/aretes-u-2.jpg"
+  ],
   "desc": "Aretes de silueta geométrica en forma de U, con curvas definidas y acabado espejo. Cierre tipo click; disponibles en dorado y plateado."
  },
  {
