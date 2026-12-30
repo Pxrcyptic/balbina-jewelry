@@ -1,5 +1,16 @@
 [
  {
+  "id": "aretes-ivory",
+  "name": "Aretes Gota Marfil",
+  "cat": "Aretes",
+  "material": "Acero · acabado dorado",
+  "nota": "Colgante de resina tono marfil",
+  "price": null,
+  "img": "img/aretes-ivory.jpg",
+  "desc": "Aretes de silueta escultórica con detalles dorados y colgantes de resina acrílica en tono marfil. Formas orgánicas que dan un toque sofisticado a cualquier look.",
+  "badge": "Nuevo"
+ },
+ {
   "id": "anillo-agata",
   "name": "Anillo Ágata",
   "cat": "Anillos",
@@ -26,7 +37,7 @@
   "material": "Acero · baño oro 18k",
   "nota": "Cadena gruesa con piedra vino",
   "price": null,
-  "img": "",
+  "img": "img/collar-vintage-oro.jpg",
   "desc": "Cadena gruesa dorada con una piedra color vino al centro. Pieza protagonista, ideal sobre blusa lisa o escote abierto."
  },
  {
@@ -94,10 +105,10 @@
   "name": "Aretes Cuadrados",
   "cat": "Aretes",
   "material": "Acero · baño oro 18k",
-  "nota": "Lisos y brillantes, para diario",
+  "nota": "Chunky con volumen, efecto espejo",
   "price": null,
-  "img": "",
-  "desc": "Aretes cuadrados lisos con acabado brillante. Ligeros y discretos, para usarlos todos los días."
+  "img": "img/aretes-cuadrados.jpg",
+  "desc": "Aretes de silueta cuadrada con bordes redondeados y acabado dorado efecto espejo. Diseño chunky con volumen."
  },
  {
   "id": "aretes-ojo-tigre",
@@ -124,10 +135,10 @@
   "name": "Aretes U",
   "cat": "Aretes",
   "material": "Acero · baño oro 18k",
-  "nota": "Abrazan el lóbulo · oro o plata",
+  "nota": "Cierre click · dorado o plateado",
   "price": null,
-  "img": "",
-  "desc": "Aretes en forma de U que abrazan el lóbulo. Disponibles en oro o plata; se ven modernos y no pesan."
+  "img": "img/aretes-u.jpg",
+  "desc": "Aretes de silueta geométrica en forma de U, con curvas definidas y acabado espejo. Cierre tipo click; disponibles en dorado y plateado."
  },
  {
   "id": "aretes-concha",
@@ -144,20 +155,23 @@
   "name": "Aretes Lágrima Carey",
   "cat": "Aretes",
   "material": "Acero · baño oro 18k",
-  "nota": "Resina efecto carey, ligeros",
+  "nota": "Resina ámbar marmoleada",
   "price": null,
-  "img": "",
-  "desc": "Aretes de lágrima de 2.4 × 1.5 cm en resina efecto carey. Muy ligeros, con un aire vintage que va con todo."
+  "img": "img/aretes-carey.jpg",
+  "imgs": [
+   "img/aretes-carey-2.jpg"
+  ],
+  "desc": "Aretes de silueta orgánica en forma de gota: acabado dorado brillante con resina en tonos ámbar y efecto marmoleado. Statement de inspiración vintage, resistentes al agua."
  },
  {
   "id": "aretes-caramelo",
   "name": "Aretes Caramelo",
   "cat": "Aretes",
   "material": "Acero · baño oro 18k",
-  "nota": "Colgantes de resina en 3 colores",
+  "nota": "Resina miel y caramelo",
   "price": null,
-  "img": "",
-  "desc": "Aretes colgantes de resina de 1.6 × 3.2 cm, en 3 colores tipo caramelo. Divertidos y ligeros."
+  "img": "img/aretes-caramelo.jpg",
+  "desc": "Aretes de silueta escultórica con resina marmoleada en tonos miel y caramelo, enmarcada por curvas doradas. Diseño orgánico de acabado brillante."
  },
  {
   "id": "collar-gota",
@@ -166,8 +180,11 @@
   "material": "Acero · baño oro 18k",
   "nota": "Resina con circonita · blanco o verde",
   "price": null,
-  "img": "",
-  "desc": "Collar con dije de gota de 2.5 cm en resina con circonita, blanco o verde. Cadena de 47 cm + 5 cm de extensión."
+  "img": "img/collar-gota.jpg",
+  "imgs": [
+   "img/collar-gota-2.jpg"
+  ],
+  "desc": "Collar de silueta orgánica con dije de resina y zirconia: verde con corte ovalado o blanco marfil con corte pera. Acero con baño de oro 18k PVD, resistente al agua."
  },
  {
   "id": "anillo-cruzado",
@@ -186,8 +203,11 @@
   "material": "Acero · baño oro 18k",
   "nota": "Ajustable a cualquier dedo",
   "price": null,
-  "img": "",
-  "desc": "Anillo abierto en dos tonos que se ajusta a cualquier dedo. Fácil de regalar sin saber la talla."
+  "img": "img/anillo-dos-tonos.jpg",
+  "imgs": [
+   "img/anillo-dos-tonos-2.jpg"
+  ],
+  "desc": "Anillo de silueta orgánica y envolvente en dorado y plateado. Acabado pulido de alto brillo, silueta chunky y asimétrica; se ajusta a cualquier dedo."
  },
  {
   "id": "collar-rigido-plata",
@@ -196,8 +216,11 @@
   "material": "Acero · circonita",
   "nota": "Gargantilla rígida con dije brillante",
   "price": null,
-  "img": "",
-  "desc": "Gargantilla rígida de 13 cm de diámetro con dije brillante de circonita de 1.6 cm. Se acomoda sola en el cuello."
+  "img": "img/collar-rigido-plata.jpg",
+  "imgs": [
+   "img/lumiere-ambos.jpg"
+  ],
+  "desc": "Collar semirrígido de silueta minimalista en tono plateado con zirconia corte redondo. Cierre ajustable, resistente al agua e hipoalergénico."
  },
  {
   "id": "collar-rigido-oro",
@@ -206,8 +229,11 @@
   "material": "Acero · baño oro 18k",
   "nota": "Gargantilla rígida con dije brillante",
   "price": null,
-  "img": "",
-  "desc": "Gargantilla rígida dorada de 13 cm de diámetro con dije brillante de 1.6 cm. Se acomoda sola en el cuello."
+  "img": "img/collar-rigido-oro.jpg",
+  "imgs": [
+   "img/lumiere-ambos.jpg"
+  ],
+  "desc": "Collar semirrígido de silueta minimalista con baño de oro 18k y zirconia corte pera. Cierre ajustable, resistente al agua e hipoalergénico."
  },
  {
   "id": "aretes-gota",
@@ -344,8 +370,11 @@
   "material": "Chapado · circonitas",
   "nota": "Abierto · verde, azul o rojo",
   "price": null,
-  "img": "",
-  "desc": "Anillo abierto con tres circonitas de color; elige verde, azul o rojo. Se ajusta al dedo."
+  "img": "img/anillo-trio.jpg",
+  "imgs": [
+   "img/anillo-trio-2.jpg"
+  ],
+  "desc": "Anillo de diseño asimétrico que combina tres piedras brillantes en diferentes cortes. Sofisticado, con un toque de color; abierto y ajustable."
  },
  {
   "id": "aretes-vintage-tigre",

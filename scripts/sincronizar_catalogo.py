@@ -58,9 +58,9 @@ def main():
 
     reales = []
     for d in sorted(piezas, key=lambda x: -(x.get("creado") or 0)):
-        if d.get("pendiente") or not d.get("nombre") or not (d.get("precio") or 0) > 0:
+        if d.get("pendiente") or not d.get("nombre") or (not ocultar and not (d.get("precio") or 0) > 0):
             continue
-        precio = int(round(d["precio"]))
+        precio = int(round(d.get("precio") or 0))
         antes = int(round(d["antes"])) if (d.get("antes") or 0) > precio else 0
         if ocultar:
             precio, antes = None, 0
